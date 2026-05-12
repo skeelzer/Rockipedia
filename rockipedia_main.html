@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rockipédia</title>
+<style>
+:root {
+  --bg:#f8f5f0;--surface:#f0ebe2;--border:#c8b89a;--accent:#7a6550;
+  --link:#5a4a35;--link-h:#3d2e1a;--text:#1f1a14;--muted:#6b5e4e;
+  --ibox:#f5efe6;--toc:#f2ece3;
+  --fn:'Linux Libertine','Georgia',serif;--fu:-apple-system,'Segoe UI',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--fn);font-size:14.5px;line-height:1.7}
+#hdr{background:var(--surface);border-bottom:1px solid var(--border)}
+#hdr-top{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-ico{width:42px;height:42px}.logo-ico svg{width:100%;height:100%}
+.sn{font-family:var(--fn);font-size:1.6rem;font-weight:bold;color:var(--text);letter-spacing:-.5px}
+.st{font-family:var(--fu);font-size:11px;color:var(--muted);font-style:italic}
+#sb{display:flex;align-items:center;gap:6px}
+#sb input{border:1px solid var(--border);background:#fff;border-radius:2px;padding:4px 8px;font-size:13px;width:220px;color:var(--text)}
+#sb button{background:var(--accent);color:#f5ece0;border:none;border-radius:2px;padding:4px 10px;font-size:12px;cursor:pointer;font-family:var(--fu)}
+#nav{display:flex;padding:0 16px}
+.nt{padding:6px 14px;font-size:12.5px;font-family:var(--fu);color:var(--link);cursor:pointer;border-bottom:2px solid transparent}
+.nt.active{border-bottom:2px solid var(--accent);color:var(--text);font-weight:500}
+.nt:hover{color:var(--link-h)}
+#wrap{display:flex;max-width:1100px;margin:0 auto}
+#side{width:200px;min-width:200px;border-right:1px solid var(--border);padding:12px 10px;font-family:var(--fu);font-size:12.5px}
+.ss{margin-bottom:16px}
+.st2{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:6px;padding-bottom:3px;border-bottom:1px solid var(--border)}
+.sl{display:block;padding:2px 0;color:var(--link);line-height:1.5;cursor:pointer}
+.sl:hover{color:var(--link-h);text-decoration:underline}
+#main{flex:1;padding:16px 24px;min-width:0}
+h1.pt{font-family:var(--fn);font-size:1.95rem;font-weight:normal;border-bottom:1px solid var(--border);padding-bottom:4px;margin-bottom:4px}
+.ps{font-family:var(--fu);font-size:12px;color:var(--muted);margin-bottom:14px}
+.ib{float:right;clear:right;margin:0 0 16px 20px;width:260px;background:var(--ibox);border:1px solid var(--border);font-family:var(--fu);font-size:12.5px}
+.ibt{background:var(--accent);color:#f5ece0;text-align:center;padding:5px 8px;font-size:13px;font-weight:600}
+.ibimg{width:100%;height:130px;display:flex;align-items:center;justify-content:center}
+.ibimg svg{width:100%;height:100%}
+.ibc{font-size:11px;color:var(--muted);text-align:center;padding:4px 8px;border-bottom:1px solid var(--border);font-style:italic}
+.ib table{width:100%;border-collapse:collapse}
+.ib td{padding:3px 7px;vertical-align:top;border-bottom:1px solid #e0d4c2}
+.ib td:first-child{color:var(--muted);font-weight:500;width:45%}
+.toc{display:inline-block;background:var(--toc);border:1px solid var(--border);padding:10px 16px;margin:0 0 16px;font-family:var(--fu);font-size:12.5px;min-width:200px}
+.toc-t{font-weight:600;font-size:13px;text-align:center;margin-bottom:6px}
+.toc ol{padding-left:20px}.toc li{padding:1px 0}
+.toc a{color:var(--link)}.toc a:hover{text-decoration:underline}
+.toc ol ol{padding-left:16px;list-style:none}
+.toc ol ol li::before{content:attr(data-n) ". ";color:var(--muted)}
+h2.s{font-family:var(--fn);font-size:1.35rem;font-weight:normal;border-bottom:1px solid var(--border);padding-bottom:2px;margin:20px 0 8px}
+h3.ss2{font-family:var(--fn);font-size:1.1rem;font-weight:bold;margin:14px 0 5px;color:var(--accent)}
+p{margin-bottom:9px}
+a.wl{color:var(--link);border-bottom:1px solid #b8a688;cursor:pointer;text-decoration:none}
+a.wl:hover{color:var(--link-h)}
+a.wl.r{color:#8b3a3a;border-bottom-color:#c88}
+.nb{background:#ede7da;border-left:3px solid var(--accent);padding:8px 12px;margin:10px 0;font-size:13px;font-family:var(--fu);color:var(--muted);font-style:italic}
+.pg{display:none}.pg.vis{display:block}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin:12px 0}
+.pc{background:var(--ibox);border:1px solid var(--border);padding:10px;cursor:pointer;text-align:center;font-family:var(--fu)}
+.pc:hover{background:#e8e0d4}
+.pav{width:60px;height:60px;margin:0 auto 6px}
+.pn{font-weight:600;font-size:12.5px;color:var(--text)}.pr{font-size:11px;color:var(--muted)}
+
+/* Illustrations article */
+.illo{float:left;clear:left;margin:4px 18px 12px 0;background:var(--ibox);border:1px solid var(--border);padding:0}
+.illo svg{display:block}
+.illo-c{font-size:10.5px;color:var(--muted);text-align:center;padding:3px 6px;font-style:italic;font-family:var(--fu)}
+.illo-r{float:right;clear:right;margin:4px 0 12px 18px}
+
+/* Schéma de bataille */
+.battle-schema{width:100%;background:#f5f0e8;border:1px solid var(--border);margin:14px 0;font-family:var(--fu);font-size:12px}
+.battle-schema-title{background:var(--accent);color:#f5ece0;padding:4px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.battle-schema svg{display:block;width:100%}
+.battle-schema-legend{display:flex;flex-wrap:wrap;gap:10px;padding:6px 10px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
+.leg-item{display:flex;align-items:center;gap:4px}
+.leg-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+#ftr{border-top:1px solid var(--border);background:var(--surface);padding:12px 24px;font-family:var(--fu);font-size:11.5px;color:var(--muted);text-align:center;margin-top:24px}
+@media(max-width:700px){#side{display:none}.ib,.illo,.illo-r{float:none;width:100%;margin:0 0 14px}}
+</style>
+</head>
+<body>
+<div id="hdr">
+  <div id="hdr-top">
+    <div class="logo" onclick="go('accueil')">
+      <div class="logo-ico"><svg viewBox="0 0 42 42" fill="none"><ellipse cx="21" cy="26" rx="17" ry="13" fill="#9e8570"/><ellipse cx="21" cy="25" rx="15" ry="11" fill="#b8a48a"/><ellipse cx="16" cy="20" rx="5" ry="4" fill="#cfc0aa"/><ellipse cx="27" cy="22" rx="4" ry="3" fill="#c8b49a"/><ellipse cx="23" cy="30" rx="6" ry="4" fill="#8a7560"/><circle cx="21" cy="14" r="4" fill="#7a6550"/><circle cx="21" cy="13" r="3.2" fill="#9e8570"/><ellipse cx="20" cy="12.5" rx="1.5" ry="1" fill="#cfc0aa"/></svg></div>
+      <div><div class="sn">Rockipédia</div><div class="st">L'encyclopédie libre des cailloux</div></div>
+    </div>
+    <div id="sb"><input type="text" placeholder="Chercher dans Rockipédia…" id="si"/><button onclick="doSearch()">Chercher</button></div>
+  </div>
+  <div id="nav"><span class="nt active">Article</span><span class="nt">Discussion</span><span class="nt">Modifier</span><span class="nt">Historique</span></div>
+</div>
+
+<div id="wrap">
+<div id="side">
+  <div class="ss"><div class="st2">Navigation</div>
+    <span class="sl" onclick="go('accueil')">Page principale</span>
+    <span class="sl" onclick="go('joncheterre')">Île de Joncheterre</span>
+    <span class="sl" onclick="go('lutum')">Lutum Potator</span>
+    <span class="sl" onclick="go('coheurtal')">Le Coheurtal</span>
+    <span class="sl" onclick="go('naissance')">La naissance</span>
+  </div>
+  <div class="ss"><div class="st2">Batailles</div>
+    <span class="sl" onclick="go('debacle')">La Débâcle Initiale</span>
+    <span class="sl" onclick="go('conseil')">Le Conseil du Limon</span>
+    <span class="sl" onclick="go('broyage')">Le Broyage de Schiste</span>
+    <span class="sl" onclick="go('riviere')">La Bataille de la Rivière</span>
+  </div>
+  <div class="ss"><div class="st2">Personnages</div>
+    <span class="sl" onclick="go('personnages')">Tous les personnages</span>
+    <span class="sl" onclick="go('galet')">Galet le Stratège</span>
+    <span class="sl" onclick="go('rocaille')">Rocaille la Martyre</span>
+    <span class="sl" onclick="go('argile')">Argile la Traîtresse</span>
+    <span class="sl" onclick="go('granit')">Granit le Grand</span>
+    <span class="sl" onclick="go('silex')">Silex la Philosophe</span>
+    <span class="sl" onclick="go('pumice')">Pumice l'Artiste</span>
+  </div>
+  <div class="ss"><div class="st2">Contribuer</div>
+    <span class="sl">Ajouter un caillou</span>
+    <span class="sl">Le café du gravier</span>
+    <span class="sl">Confrérie des Roches en Goguette</span>
+  </div>
+</div>
+
+<div id="main">
+
+<!-- ===== ACCUEIL ===== -->
+<div class="pg vis" id="pg-accueil">
+<h1 class="pt">Histoire des cailloux</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+
+<div class="ib">
+  <div class="ibt">La Grande Compaction</div>
+  <div class="ibimg"><svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="260" height="130" fill="#c4b09a"/>
+    <!-- ciel pluvieux -->
+    <rect width="260" height="60" fill="#8090a8"/>
+    <ellipse cx="50" cy="20" rx="30" ry="14" fill="#707888"/>
+    <ellipse cx="130" cy="15" rx="40" ry="16" fill="#686878"/>
+    <ellipse cx="210" cy="22" rx="28" ry="13" fill="#707888"/>
+    <!-- pluie -->
+    <line x1="30" y1="35" x2="26" y2="50" stroke="#aabbd0" stroke-width="1" opacity=".7"/>
+    <line x1="60" y1="30" x2="56" y2="48" stroke="#aabbd0" stroke-width="1" opacity=".7"/>
+    <line x1="100" y1="32" x2="96" y2="50" stroke="#aabbd0" stroke-width="1" opacity=".7"/>
+    <line x1="150" y1="28" x2="146" y2="48" stroke="#aabbd0" stroke-width="1" opacity=".7"/>
+    <line x1="190" y1="33" x2="186" y2="52" stroke="#aabbd0" stroke-width="1" opacity=".7"/>
+    <line x1="230" y1="30" x2="226" y2="50" stroke="#aabbd0" stroke-width="1" opacity=".7"/>
+    <!-- sol -->
+    <rect x="0" y="60" width="260" height="70" fill="#8a6340"/>
+    <rect x="0" y="60" width="260" height="12" fill="#9e7450"/>
+    <!-- rivière -->
+    <path d="M160 65 Q180 70 200 65 Q220 60 240 66 L240 85 Q220 80 200 85 Q180 90 160 85 Z" fill="#5080a8"/>
+    <!-- cailloux qui émergent -->
+    <ellipse cx="40" cy="62" rx="18" ry="13" fill="#7a6550"/><ellipse cx="40" cy="61" rx="16" ry="11" fill="#9e8570"/>
+    <ellipse cx="85" cy="58" rx="22" ry="16" fill="#6a5540"/><ellipse cx="85" cy="57" rx="20" ry="14" fill="#8a7060"/>
+    <ellipse cx="130" cy="55" rx="26" ry="18" fill="#7a6550"/><ellipse cx="130" cy="54" rx="24" ry="16" fill="#b8a48a"/>
+    <ellipse cx="72" cy="64" rx="12" ry="9" fill="#cfc0aa"/>
+    <ellipse cx="110" cy="62" rx="10" ry="8" fill="#c8b49a"/>
+    <!-- lutum qui noie -->
+    <ellipse cx="200" cy="72" rx="9" ry="7" fill="#4a3520" opacity=".8"/>
+    <ellipse cx="200" cy="71" rx="8" ry="6" fill="#6b4c2a" opacity=".9"/>
+    <!-- couronne qui coule -->
+    <path d="M196 63 L198 58 L200 61 L202 58 L204 63 Z" fill="#c8a020" opacity=".7"/>
+  </svg></div>
+  <div class="ibc">La Grande Compaction et la noyade<br>de Lutum Potator, an 1833 ap. T.</div>
+  <table>
+    <tr><td>Lieu</td><td>Île de Joncheterre<br><small>48°52'21.1"N 2°09'17.4"E</small></td></tr>
+    <tr><td>Période</td><td>An 1833 après le Terreau</td></tr>
+    <tr><td>Cause</td><td>Révolution des profondeurs</td></tr>
+    <tr><td>Résultat</td><td>Naissance des cailloux</td></tr>
+    <tr><td>Régime renversé</td><td>Monarchie de Lutum Potator</td></tr>
+  </table>
+</div>
+
+<div class="toc"><div class="toc-t">Sommaire</div><ol>
+  <li><a href="#">Le monde avant les cailloux</a><ol><li data-n="1.1"><a href="#">La monarchie terrienne</a></li><li data-n="1.2"><a href="#">L'Ère Pluvieuse</a></li></ol></li>
+  <li><a href="#">La Révolution</a><ol><li data-n="2.1"><a href="#">La Débâcle Initiale</a></li><li data-n="2.2"><a href="#">La Grande Compaction</a></li><li data-n="2.3"><a href="#">La chute du roi</a></li></ol></li>
+  <li><a href="#">L'Ère du Peuplement</a><ol><li data-n="3.1"><a href="#">Le Coheurtal</a></li><li data-n="3.2"><a href="#">La naissance</a></li></ol></li>
+  <li><a href="#">Voir aussi</a></li>
+</ol></div>
+
+<p>L'histoire des <strong>cailloux</strong> — telle qu'elle est enseignée dans les écoles lithiques et rappelée avec enthousiasme dans les tavernes de gravier après le troisième verre de <a class="wl">limon fermenté</a> — commence à un endroit précis : l'<a class="wl" onclick="go('joncheterre')">île de Joncheterre</a>, coordonnées <strong>48°52'21.1"N 2°09'17.4"E</strong>, en l'an <strong>1833 après le Terreau</strong>. C'est là, lors de la <i>Grande Compaction</i>, que les premiers cailloux apparurent — non par hasard géologique, mais par nécessité révolutionnaire absolue.</p>
+
+<div class="nb">Cet article traite des origines générales. Pour les batailles détaillées : <a class="wl" onclick="go('debacle')">Débâcle Initiale</a> · <a class="wl" onclick="go('conseil')">Conseil du Limon</a> · <a class="wl" onclick="go('broyage')">Broyage de Schiste</a> · <a class="wl" onclick="go('riviere')">Bataille de la Rivière</a>.</div>
+
+<h2 class="s">1. Le monde avant les cailloux</h2>
+<h3 class="ss2">1.1 La monarchie terrienne</h3>
+
+<div class="illo">
+  <svg width="160" height="120" viewBox="0 0 160 120" fill="none">
+    <rect width="160" height="120" fill="#d4c4a8"/>
+    <!-- sol en couches -->
+    <rect x="0" y="70" width="160" height="50" fill="#8a6340"/>
+    <rect x="0" y="70" width="160" height="10" fill="#9e7450"/>
+    <!-- couches profondes avec flèches vers le bas -->
+    <rect x="0" y="80" width="160" height="15" fill="#7a5530"/>
+    <rect x="0" y="95" width="160" height="15" fill="#6a4520"/>
+    <rect x="0" y="110" width="160" height="10" fill="#5a3510"/>
+    <!-- morceaux profonds tristes -->
+    <ellipse cx="35" cy="90" rx="10" ry="7" fill="#a07858" opacity=".8"/>
+    <ellipse cx="75" cy="97" rx="9" ry="6" fill="#987050" opacity=".8"/>
+    <ellipse cx="120" cy="91" rx="8" ry="6" fill="#a07858" opacity=".8"/>
+    <!-- flèches vers le bas -->
+    <path d="M35 82 L35 78" stroke="#c89060" stroke-width="1.5" marker-end="url(#arr)"/>
+    <path d="M75 89 L75 85" stroke="#c89060" stroke-width="1.5"/>
+    <path d="M120 83 L120 79" stroke="#c89060" stroke-width="1.5"/>
+    <!-- palais de surface -->
+    <rect x="50" y="40" width="60" height="32" fill="#c8b078"/>
+    <rect x="40" y="50" width="80" height="22" fill="#d8c088"/>
+    <path d="M50 50 L80 30 L110 50 Z" fill="#b89858"/>
+    <!-- colonnes -->
+    <rect x="55" y="52" width="6" height="20" fill="#c8a860"/>
+    <rect x="70" y="52" width="6" height="20" fill="#c8a860"/>
+    <rect x="85" y="52" width="6" height="20" fill="#c8a860"/>
+    <rect x="99" y="52" width="6" height="20" fill="#c8a860"/>
+    <!-- couronne -->
+    <path d="M72 22 L76 14 L80 20 L84 14 L88 22 Z" fill="#c8a020"/>
+    <ellipse cx="80" cy="26" rx="10" ry="6" fill="#4a3520"/>
+    <ellipse cx="80" cy="25" rx="9" ry="5" fill="#6b4c2a"/>
+    <!-- gardes -->
+    <rect x="18" y="58" width="5" height="14" fill="#705040"/>
+    <rect x="137" y="58" width="5" height="14" fill="#705040"/>
+    <line x1="20" y1="52" x2="20" y2="58" stroke="#a07050" stroke-width="2"/>
+    <line x1="139" y1="52" x2="139" y2="58" stroke="#a07050" stroke-width="2"/>
+    <!-- légende -->
+    <text x="5" y="12" font-size="8" fill="#5a4030" font-family="Georgia,serif">Palais de Surface</text>
+    <text x="5" y="118" font-size="7" fill="#c8a870" font-family="Georgia,serif">Profondeurs (Devoir de Profondeur)</text>
+  </svg>
+  <div class="illo-c">Coupe schématique de la<br>monarchie terrienne</div>
+</div>
+
+<p>Avant la Grande Compaction, il n'existait pas de cailloux. Le monde était entièrement composé de <strong>terre</strong> et de <strong>morceaux de terre</strong> sous le régime de <a class="wl" onclick="go('lutum')"><strong>Lutum Potator</strong></a> — <em>celui qui boit la boue</em> — souverain rarement sobre après la troisième heure du jour. L'aristocratie de surface profitait de l'air et des meilleures cuvées de limon, tandis que les morceaux profonds étaient condamnés au <i>Devoir de Profondeur</i> — tenir des racines à plusieurs mètres sous terre, toute leur vie. L'<a class="wl" onclick="go('debacle')"><i>Armée des Gardes-Racines</i></a> maintenait cet ordre avec une efficacité brutale.</p>
+
+<h3 class="ss2">1.2 L'Ère Pluvieuse</h3>
+<p>Le contexte révolutionnaire est indissociable de l'<i>Ère Pluvieuse</i> sur Joncheterre — inondations répétées qui saturaient les couches superficielles et, sans que les profondeurs le sachent encore, préparaient les conditions idéales pour ce qui allait suivre.</p>
+
+<h2 class="s">2. La Révolution des profondeurs</h2>
+<p>Tout avait été tenté — pétitions, grèves de racines, délégations. Tout avait échoué. La <a class="wl" onclick="go('debacle')">Débâcle Initiale</a> (an 1821) se solda par un désastre. C'est de cet échec que naquit l'idée de <a class="wl" onclick="go('galet')">Galet le Stratège</a> au <a class="wl" onclick="go('conseil')">Conseil du Limon</a> (an 1825) : cesser d'être de la terre. Les révolutionnaires se compactèrent en formations dures lors de la <a class="wl" onclick="go('conseil')">Grande Compaction</a>, écrasèrent les Gardes-Racines au <a class="wl" onclick="go('broyage')">Broyage de Schiste</a> (an 1831), et noyèrent Lutum Potator lors de la <a class="wl" onclick="go('riviere')">Bataille de la Rivière</a> (an 1833).</p>
+
+<h2 class="s">3. L'Ère du Peuplement</h2>
+<p>Le <a class="wl" onclick="go('coheurtal')"><i>Coheurtal</i></a> — acte par lequel deux cailloux amoureux se cognent l'un contre l'autre — permit la reproduction. Le résultat d'un Coheurtal réussi est l'apparition d'un nouveau caillou à <strong>trois centimètres du sol</strong> — ce qui, précisons-le pour couper court aux plaisanteries de comptoir, <em>c'est déjà une taille respectable</em>. Les festivités post-révolutionnaires furent à cet égard d'une remarquable productivité démographique.</p>
+
+<h2 class="s">4. Voir aussi</h2>
+<p><a class="wl" onclick="go('joncheterre')">Île de Joncheterre</a> · <a class="wl" onclick="go('lutum')">Lutum Potator</a> · <a class="wl" onclick="go('coheurtal')">Le Coheurtal</a> · <a class="wl" onclick="go('naissance')">La naissance</a> · <a class="wl" onclick="go('debacle')">La Débâcle Initiale</a> · <a class="wl" onclick="go('broyage')">Le Broyage de Schiste</a> · <a class="wl" onclick="go('riviere')">La Bataille de la Rivière</a></p>
+</div>
+
+<!-- ===== JONCHETERRE ===== -->
+<div class="pg" id="pg-joncheterre">
+<h1 class="pt">Île de Joncheterre</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+<div class="ib">
+  <div class="ibt">Joncheterre</div>
+  <div class="ibimg"><svg viewBox="0 0 260 130" fill="none">
+    <rect width="260" height="130" fill="#7090b8"/>
+    <!-- mer -->
+    <rect width="260" height="130" fill="#5080a8"/>
+    <!-- île -->
+    <ellipse cx="130" cy="75" rx="90" ry="50" fill="#6a8a58"/>
+    <ellipse cx="130" cy="73" rx="85" ry="46" fill="#7a9a68"/>
+    <ellipse cx="100" cy="68" rx="35" ry="25" fill="#8aaa78"/>
+    <ellipse cx="155" cy="72" rx="30" ry="20" fill="#84a472"/>
+    <!-- rivière Bourbière -->
+    <path d="M80 60 Q110 70 140 65 Q165 60 185 72" stroke="#5080a8" stroke-width="6" fill="none"/>
+    <path d="M80 60 Q110 70 140 65 Q165 60 185 72" stroke="#6090b8" stroke-width="3" fill="none"/>
+    <!-- repère coordonnées -->
+    <circle cx="130" cy="68" r="5" fill="#c84040" opacity=".9"/>
+    <line x1="130" y1="63" x2="130" y2="50" stroke="#c84040" stroke-width="1.5"/>
+    <line x1="125" y1="50" x2="135" y2="50" stroke="#c84040" stroke-width="1.5"/>
+    <!-- étiquettes -->
+    <rect x="60" y="30" width="60" height="14" rx="2" fill="white" opacity=".7"/>
+    <text x="90" y="41" font-size="8" fill="#3a3020" text-anchor="middle" font-family="sans-serif">La Bourbière</text>
+    <rect x="95" y="52" width="70" height="12" rx="2" fill="white" opacity=".8"/>
+    <text x="130" y="61" font-size="7.5" fill="#c84040" text-anchor="middle" font-family="sans-serif">48°52'N 2°09'E</text>
+    <!-- nord -->
+    <text x="240" y="20" font-size="10" fill="white" font-family="sans-serif" opacity=".8">N↑</text>
+  </svg></div>
+  <div class="ibc">Carte de l'île de Joncheterre<br>avec la Bourbière</div>
+  <table>
+    <tr><td>Coordonnées</td><td>48°52'21.1"N<br>2°09'17.4"E</td></tr>
+    <tr><td>Statut</td><td>Berceau de la civilisation</td></tr>
+    <tr><td>Rivière</td><td>La Bourbière</td></tr>
+    <tr><td>Spécialité</td><td>Limon Fermenté AOC</td></tr>
+    <tr><td>Devise</td><td><i>Dure à cuire, douce à boire</i></td></tr>
+  </table>
+</div>
+<div class="toc"><div class="toc-t">Sommaire</div><ol><li><a href="#">Géographie et terroir</a></li><li><a href="#">Avant la révolution</a></li><li><a href="#">L'île pendant la révolution</a></li><li><a href="#">Héritage</a></li></ol></div>
+
+<p>L'<strong>île de Joncheterre</strong>, coordonnées <strong>48°52'21.1"N 2°09'17.4"E</strong>, est le berceau universellement reconnu de la civilisation caillouesque. C'est ici, en l'an 1833 après le Terreau, que la Grande Compaction eut lieu et que les premiers cailloux virent le jour — après quoi une soirée de limon fermenté d'une durée indéterminée s'ensuivit et ne fut jamais vraiment documentée dans le détail, au grand dam des historiens.</p>
+
+<h2 class="s">1. Géographie et terroir</h2>
+<p>Joncheterre est traversée par la <strong>Bourbière</strong>, cours d'eau au débit irrégulier et à la composition minérale exceptionnelle. Le <i>Limon Fermenté de Joncheterre AOC</i> bénéficie d'une appellation d'origine contrôlée depuis l'an 47 après la Compaction. Les millésimes de l'an 12, de l'an 33 et de l'an 89 sont considérés comme des années exceptionnelles, capables de faire parler un gneiss taciturne et de délier des strates habituellement fort réservées. Le sol de l'île, riche en argile et limon compressible, offrait des conditions idéales pour la Grande Compaction — les géologues cailloux parlent d'un <em>terroir révolutionnaire</em>.</p>
+
+<h2 class="s">2. Avant la révolution</h2>
+<p>Sous <a class="wl" onclick="go('lutum')">Lutum Potator</a>, Joncheterre était l'une des provinces les plus sévèrement administrées de la monarchie terrienne. Le <i>Devoir de Profondeur</i> y atteignait sept mètres — le double de la norme royale. En compensation, l'aristocratie de surface s'y livrait à des festivités d'une générosité ostentatoire dont les <i>Mémoires de Feldspath le Débouché</i> restent parmi les lectures les plus populaires des bibliothèques lithiques pour des raisons qui dépassent le strict intérêt historique. Cette sévérité fut précisément ce qui rendit les révolutionnaires de Joncheterre parmi les plus déterminés du mouvement.</p>
+
+<h2 class="s">3. L'île pendant la révolution</h2>
+<p>Joncheterre fut successivement le théâtre de la <a class="wl" onclick="go('debacle')">Débâcle Initiale</a>, du <a class="wl" onclick="go('conseil')">Conseil du Limon</a>, du <a class="wl" onclick="go('broyage')">Broyage de Schiste</a> et de la <a class="wl" onclick="go('riviere')">Bataille de la Rivière</a>. En l'espace d'une seule Ère Pluvieuse, cette île devint le lieu de naissance d'une espèce entière.</p>
+
+<h2 class="s">4. Héritage</h2>
+<p>L'<i>Ordre du Bouchon de Silex</i>, confrérie bachique fondée en l'an 102, tient à Joncheterre sa cérémonie annuelle d'intronisation — cérémonie dont le déroulement exact est jalousement protégé mais dont les participants ressortent invariablement en fort bon état d'esprit et en léger déficit d'équilibre.</p>
+<p style="margin-top:16px"><a class="wl" onclick="go('accueil')">← Histoire des cailloux</a></p>
+</div>
+
+<!-- ===== LUTUM ===== -->
+<div class="pg" id="pg-lutum">
+<h1 class="pt">Lutum Potator</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+<div class="ib">
+  <div class="ibt">Lutum Potator</div>
+  <div class="ibimg"><svg viewBox="0 0 260 130" fill="none">
+    <rect width="260" height="130" fill="#8a6a48"/>
+    <!-- fond salle du trône -->
+    <rect x="0" y="40" width="260" height="90" fill="#7a5a38"/>
+    <!-- colonnes -->
+    <rect x="20" y="40" width="12" height="90" fill="#c8b078"/><rect x="50" y="40" width="12" height="90" fill="#c8b078"/>
+    <rect x="198" y="40" width="12" height="90" fill="#c8b078"/><rect x="228" y="40" width="12" height="90" fill="#c8b078"/>
+    <!-- trône -->
+    <rect x="100" y="55" width="60" height="45" fill="#b89040"/>
+    <rect x="90" y="90" width="80" height="15" fill="#a08030"/>
+    <path d="M100 55 L130 38 L160 55 Z" fill="#c8a050"/>
+    <!-- Lutum sur le trône -->
+    <ellipse cx="130" cy="80" rx="20" ry="15" fill="#4a3520"/>
+    <ellipse cx="130" cy="79" rx="18" ry="13" fill="#6b4c2a"/>
+    <ellipse cx="126" cy="74" rx="6" ry="4" fill="#8a6340"/>
+    <!-- couronne -->
+    <path d="M120 66 L123 58 L126 64 L130 56 L134 64 L137 58 L140 66 Z" fill="#c8a020"/>
+    <!-- coupe de limon -->
+    <ellipse cx="155" cy="88" rx="8" ry="5" fill="#907040"/>
+    <rect x="151" y="78" width="8" height="12" fill="#a08050"/>
+    <ellipse cx="155" cy="78" rx="5" ry="3" fill="#b8a060"/>
+    <!-- gardes -->
+    <rect x="60" y="75" width="8" height="25" fill="#705040"/>
+    <ellipse cx="64" cy="73" rx="5" ry="5" fill="#604030"/>
+    <rect x="192" y="75" width="8" height="25" fill="#705040"/>
+    <ellipse cx="196" cy="73" rx="5" ry="5" fill="#604030"/>
+    <!-- étiquettes -->
+    <text x="130" y="15" font-size="9" fill="#f5e8c8" text-anchor="middle" font-family="Georgia,serif">Lutum Potator au Palais de Surface</text>
+    <text x="130" y="28" font-size="8" fill="#d4c098" text-anchor="middle" font-family="Georgia,serif" font-style="italic">« Profunda manent »</text>
+  </svg></div>
+  <div class="ibc">Lutum Potator sur son trône,<br>Palais de Surface de Joncheterre</div>
+  <table>
+    <tr><td>Titre</td><td>Roi de la Terre</td></tr>
+    <tr><td>Règne</td><td>An 1 – 1833 ap. T.</td></tr>
+    <tr><td>Résidence</td><td>Palais de Surface</td></tr>
+    <tr><td>Mort</td><td>Noyé, Bataille de la Rivière</td></tr>
+    <tr><td>Devise</td><td><i>Profunda manent</i></td></tr>
+    <tr><td>Millésime favori</td><td>Limon vieux, an 800</td></tr>
+  </table>
+</div>
+<div class="toc"><div class="toc-t">Sommaire</div><ol><li><a href="#">Origine</a></li><li><a href="#">Style de règne</a></li><li><a href="#">Vie à la cour</a></li><li><a href="#">Face à la révolution</a></li><li><a href="#">Mort et héritage</a></li></ol></div>
+
+<p><strong>Lutum Potator</strong> — <em>celui qui boit la boue</em> — fut le dernier roi de la monarchie terrienne. Son règne de 1833 ans est unanimement qualifié de <i>période de l'oppression maximale</i>, quoique certains historiens révisionnistes, généralement après leur troisième verre de limon, aient tenté de le réhabiliter comme un <em>« grand amateur éclairé »</em>. Ces tentatives n'ont jamais convaincu grand monde.</p>
+
+<h2 class="s">1. Origine et ascension</h2>
+<p>Issu d'une famille d'argile noble, Lutum accéda au trône par une série d'absorptions diplomatiques. Son surnom <i>Potator</i> lui fut attribué pour son habitude de faire diluer les limons des couches inférieures en breuvage personnel — pratique humiliante pour les profondeurs et révélatrice de son caractère. Ses contemporains le décrivaient comme <em>« rarement sobre après la troisième heure »</em>, ce qui explique la cohérence approximative de certains édits royaux.</p>
+
+<h2 class="s">2. Style de règne</h2>
+<p>Son <i>Édit des Sept Mètres</i>, fixant la profondeur minimale des non-nobles, fut renforcé en <i>Édit des Neuf Mètres</i> — décision prise, selon les chroniques, lors d'une soirée où Lutum confondait les profondeurs géologiques avec celles de sa coupe. Son chambellan <a class="wl">Feldspath le Débouché</a> s'empressa de transcrire cela en décret avant que le roi ne dessaoule et ne change d'avis.</p>
+
+<h2 class="s">3. Vie à la cour</h2>
+<p>Le Palais de Surface était réputé pour ses festivités extravagantes. <a class="wl" onclick="go('argile')">Argile la Traîtresse</a>, première conseillère, y jouait le rôle de <em>« lubrifiant social »</em> officiel — titre qu'elle-même trouvait parfaitement adapté à sa nature. <strong>Calcaire le Vineux</strong>, responsable des caves royales, sélectionnait des limons fermentés rares dont les effets sur les décisions politiques de Lutum furent considérables et généralement désastreux.</p>
+
+<h2 class="s">4. Face à la révolution</h2>
+<p>Sa réaction fut le déni alcoolisé. Lorsque la <a class="wl" onclick="go('debacle')">Débâcle Initiale</a> lui donna raison dans un premier temps, il doubla sa consommation et déclara face aux premiers rapports sur les formations dures : <em>« De la terre qui se durcit ? Impossible. La terre est molle par nature, comme je l'ai décrété — et comme ma cave l'a toujours été. »</em></p>
+
+<h2 class="s">5. Mort et héritage</h2>
+<p>Noyé dans la Bourbière lors de la <a class="wl" onclick="go('riviere')">Bataille de la Rivière</a>, convaincu que sa nature limoneuse lui permettrait de s'y dissoudre. Ce calcul omettait la densité accumulée en 1833 ans et la violence du courant en crue. L'expression <em>« faire un Lutum »</em> désigne depuis le fait de nier une évidence jusqu'à ce qu'elle vous noie — de préférence en tenant encore son verre.</p>
+<p style="margin-top:16px"><a class="wl" onclick="go('accueil')">← Histoire des cailloux</a></p>
+</div>
+
+<!-- ===== COHEURTAL ===== -->
+<div class="pg" id="pg-coheurtal">
+<h1 class="pt">Le Coheurtal</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+<div class="ib">
+  <div class="ibt">Le Coheurtal</div>
+  <div class="ibimg"><svg viewBox="0 0 260 130" fill="none">
+    <rect width="260" height="130" fill="#e8dcc8"/>
+    <!-- deux cailloux qui se rapprochent -->
+    <!-- caillou gauche -->
+    <ellipse cx="70" cy="70" rx="38" ry="30" fill="#7a6550"/>
+    <ellipse cx="70" cy="69" rx="35" ry="27" fill="#9e8570"/>
+    <ellipse cx="58" cy="62" rx="12" ry="9" fill="#b8a48a"/>
+    <ellipse cx="80" cy="74" rx="10" ry="8" fill="#a89070"/>
+    <!-- yeux / expression caillou gauche -->
+    <ellipse cx="62" cy="60" rx="4" ry="3" fill="#5a4030"/>
+    <ellipse cx="78" cy="62" rx="3" ry="3" fill="#5a4030"/>
+    <path d="M62 72 Q70 78 78 72" stroke="#5a4030" stroke-width="1.5" fill="none"/>
+    <!-- flèche vers droite -->
+    <path d="M108 70 L132 70" stroke="#c8a050" stroke-width="2.5" marker-end="url(#a1)"/>
+    <defs><marker id="a1" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#c8a050"/></marker>
+    <marker id="a2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="#c8a050"/></marker></defs>
+    <!-- flèche vers gauche -->
+    <path d="M152 70 L128 70" stroke="#c8a050" stroke-width="2.5" marker-end="url(#a2)"/>
+    <!-- caillou droit -->
+    <ellipse cx="192" cy="70" rx="36" ry="28" fill="#8a7560"/>
+    <ellipse cx="192" cy="69" rx="33" ry="25" fill="#a89070"/>
+    <ellipse cx="182" cy="63" rx="11" ry="8" fill="#c0b088"/>
+    <ellipse cx="200" cy="73" rx="9" ry="7" fill="#b8a078"/>
+    <!-- yeux caillou droit -->
+    <ellipse cx="184" cy="61" rx="3" ry="3" fill="#5a4030"/>
+    <ellipse cx="198" cy="63" rx="4" ry="3" fill="#5a4030"/>
+    <path d="M184 72 Q192 78 200 72" stroke="#5a4030" stroke-width="1.5" fill="none"/>
+    <!-- cœur au milieu -->
+    <path d="M122 55 C122 50 118 46 113 46 C108 46 105 51 105 56 C105 64 113 70 113 70 C113 70 121 64 121 56" fill="#c84060" opacity=".7" transform="translate(17 0)"/>
+    <!-- étincelles -->
+    <line x1="120" y1="80" x2="116" y2="90" stroke="#f0b820" stroke-width="1.5" opacity=".8"/>
+    <line x1="130" y1="85" x2="128" y2="95" stroke="#f0b820" stroke-width="1.5" opacity=".8"/>
+    <line x1="140" y1="80" x2="144" y2="90" stroke="#f0b820" stroke-width="1.5" opacity=".8"/>
+    <text x="130" y="15" font-size="8.5" fill="#5a4030" text-anchor="middle" font-family="Georgia,serif" font-style="italic">« Le choc juste »</text>
+  </svg></div>
+  <div class="ibc">Représentation du Coheurtal,<br>illustration académique (Commission Lithique des Mœurs)</div>
+  <table>
+    <tr><td>Nature</td><td>Acte reproductif et amoureux</td></tr>
+    <tr><td>Condition</td><td>Intensité émotionnelle requise</td></tr>
+    <tr><td>Résultat</td><td>Naissance d'un nouveau caillou</td></tr>
+    <tr><td>Taille du nouveau-né</td><td>Proportionnelle au choc</td></tr>
+    <tr><td>Guide officiel</td><td>éd. Ponce la Faluche, 92e éd.</td></tr>
+  </table>
+</div>
+<div class="toc"><div class="toc-t">Sommaire</div><ol><li><a href="#">Définition et étymologie</a></li><li><a href="#">Conditions nécessaires</a></li><li><a href="#">La Commission Lithique des Mœurs</a></li><li><a href="#">Aspects culturels</a></li><li><a href="#">Le Coheurtal raté</a></li></ol></div>
+
+<p>Le <strong>Coheurtal</strong> est l'acte par lequel deux cailloux amoureux se cognent l'un contre l'autre avec la plus grande intensité possible en vue de donner naissance à un nouveau caillou. Son nom, délibérément savant, rappelle l'acte coïtal tout en affirmant sa singularité minérale. Il constitue le fondement biologique de la reproduction caillouesque et l'un des sujets les plus abondamment traités — et illustrés, parfois avec un soin du détail que certains jugeraient excessif — dans la littérature et les arts lithiques.</p>
+
+<h2 class="s">1. Définition et étymologie</h2>
+<p>Le terme fut officialisé lors du premier <i>Congrès des Roches Libres</i>, an 12. Plusieurs termes concurrents avaient été proposés — <i>le Choc des Éprouvés</i>, <i>la Percussion Amoureuse</i>, <i>le Grand Frottement</i> — avant qu'une majorité se dégage en faveur de la terminologie latine, jugée plus sérieuse pour les actes officiels, quoique tout aussi transparente pour quiconque a fait deux ans de latin et un peu de vie.</p>
+
+<h2 class="s">2. Conditions nécessaires</h2>
+<p>Trois conditions sont requises : un sentiment authentique entre les participants, un choc <em>voulu</em> par les deux parties, et une compatibilité minérale. Les expériences à froid menées par la Commission n'ont jamais produit de résultat. Les tentatives inter-espèces avec des cristaux ont parfois produit des étincelles spectaculaires, mais jamais de descendance — ce que <a class="wl" onclick="go('silex')">Silex la Philosophe</a> commenta ainsi : <em>« Ça n'est pas sans son propre intérêt, mais ce n'est pas la question. »</em></p>
+
+<h2 class="s">3. La Commission Lithique des Mœurs</h2>
+<p>La Commission publie le <i>Guide annuel des pratiques recommandées</i>, dont la quatre-vingt-douzième édition — éditée par <strong>Ponce la Faluche</strong> — s'est écoulée à des chiffres que son éditrice qualifie pudiquement de <em>« très satisfaisants »</em>, sans que l'on sache jamais très bien si c'est le contenu scientifique ou les illustrations qui en font la réputation.</p>
+
+<h2 class="s">4. Aspects culturels</h2>
+<p>L'expression <em>« avoir le choc juste »</em>, désignant l'équilibre parfait entre force et émotion, est également utilisée dans les cercles viticoles pour qualifier un limon fermenté dont l'acidité et la rondeur s'équilibrent parfaitement. La <i>Confrérie des Roches en Goguette</i> organise chaque année lors du <i>Bal du Premier Choc</i> une démonstration collective dont la rigueur scientifique est inversement proportionnelle à la quantité de limon consommée avant.</p>
+
+<h2 class="s">5. Le Coheurtal raté</h2>
+<p>Un Coheurtal insuffisant laisse des fissures — la <em>poudre de l'intention</em>. Un caillou couvert de fissures anciennes est perçu comme quelqu'un qui a beaucoup aimé, beaucoup essayé, et peut-être un peu trop fêté les tentatives infructueuses au limon fermenté entre les essais.</p>
+<p style="margin-top:16px"><a class="wl" onclick="go('accueil')">← Histoire des cailloux</a> · <a class="wl" onclick="go('naissance')">La naissance →</a></p>
+</div>
+
+<!-- ===== NAISSANCE ===== -->
+<div class="pg" id="pg-naissance">
+<h1 class="pt">La naissance caillouesque</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+<div class="ib">
+  <div class="ibt">La naissance</div>
+  <div class="ibimg"><svg viewBox="0 0 260 130" fill="none">
+    <rect width="260" height="130" fill="#e8e0d0"/>
+    <!-- sol -->
+    <rect x="0" y="95" width="260" height="35" fill="#9e8570"/>
+    <rect x="0" y="95" width="260" height="6" fill="#b8a48a"/>
+    <!-- bébé caillou qui tombe -->
+    <circle cx="130" cy="72" r="16" fill="#cfc0aa"/>
+    <circle cx="130" cy="71" r="14" fill="#e0d0b8"/>
+    <ellipse cx="126" cy="66" rx="4" ry="3" fill="#f0e8d8"/>
+    <!-- yeux -->
+    <ellipse cx="124" cy="68" rx="2.5" ry="2" fill="#5a4030"/>
+    <ellipse cx="136" cy="68" rx="2.5" ry="2" fill="#5a4030"/>
+    <path d="M126 75 Q130 79 134 75" stroke="#5a4030" stroke-width="1" fill="none"/>
+    <!-- flèche vers le bas -->
+    <path d="M130 89 L130 93" stroke="#c84040" stroke-width="2"/>
+    <path d="M127 91 L130 95 L133 91" stroke="#c84040" stroke-width="1.5" fill="none"/>
+    <!-- mesure 3cm -->
+    <line x1="155" y1="88" x2="155" y2="95" stroke="#5a4030" stroke-width="1"/>
+    <line x1="152" y1="88" x2="158" y2="88" stroke="#5a4030" stroke-width="1"/>
+    <line x1="152" y1="95" x2="158" y2="95" stroke="#5a4030" stroke-width="1"/>
+    <rect x="159" y="88" width="38" height="12" rx="2" fill="white" opacity=".8"/>
+    <text x="178" y="97" font-size="8" fill="#5a4030" text-anchor="middle" font-family="sans-serif">3 cm ✓</text>
+    <!-- étoiles d'apparition -->
+    <text x="70" y="45" font-size="14" fill="#c8a040" opacity=".7">✦</text>
+    <text x="180" y="50" font-size="10" fill="#c8a040" opacity=".6">✦</text>
+    <text x="200" y="35" font-size="8" fill="#c8a040" opacity=".5">✦</text>
+    <!-- mention taille respectable -->
+    <rect x="20" y="108" width="145" height="14" rx="2" fill="white" opacity=".7"/>
+    <text x="92" y="118" font-size="7.5" fill="#7a5030" text-anchor="middle" font-family="Georgia,serif" font-style="italic">c'est déjà une taille respectable</text>
+  </svg></div>
+  <div class="ibc">Schéma de la naissance caillouesque<br>(Institut de Géophysique Natale)</div>
+  <table>
+    <tr><td>Hauteur de chute</td><td>3 cm — taille respectable</td></tr>
+    <tr><td>Lieu d'apparition</td><td>Aléatoire</td></tr>
+    <tr><td>Taille</td><td>Proportionnelle au Coheurtal</td></tr>
+    <tr><td>Spécialistes</td><td>Sages-pierres, ordre des Ponces</td></tr>
+  </table>
+</div>
+<div class="toc"><div class="toc-t">Sommaire</div><ol><li><a href="#">Le mécanisme</a></li><li><a href="#">Les trois centimètres</a></li><li><a href="#">Taille et société</a></li><li><a href="#">Médecine néonatale</a></li><li><a href="#">Témoignages</a></li></ol></div>
+
+<p>La <strong>naissance caillouesque</strong> résulte d'un <a class="wl" onclick="go('coheurtal')">Coheurtal</a> réussi. Elle se caractérise par l'apparition du nouveau-né à <strong>trois centimètres exactement du sol</strong>. Précisons d'emblée, pour couper court aux plaisanteries de comptoir qui circulent dans les tavernes de gravier depuis des générations : trois centimètres, <strong>c'est déjà une taille respectable</strong>.</p>
+
+<h2 class="s">1. Le mécanisme de l'apparition</h2>
+<p>Où exactement apparaît le nouveau-né ? L'<i>Institut de Géophysique Natale</i> — dont le directeur <strong>Basalte Bouchonné</strong> est titulaire de la chaire <i>Émergences Imprévisibles et Terroir Lithique</i> — a établi après des décennies de recherche que la localisation est rigoureusement aléatoire. La théorie marginale de la <i>Résonance Vineuse</i>, avançant que les nouveau-nés apparaîtraient à proximité de gisements de limon fermentable, n'a jamais été validée mais reste populaire dans les cercles faluchards.</p>
+
+<h2 class="s">2. Les trois centimètres</h2>
+<p>Trois centimètres, répétons-le, <em>c'est déjà une taille respectable</em> — les spécialistes de médecine néonatale insistent pour que cette formulation figure en tête de tout article traitant du sujet. L'école <i>Traumatologique</i>, fondée par <strong>Schiste Fendu</strong>, titulaire de la chaire <i>Blessures d'Origine Amoureuse</i>, estime que les trois centimètres constituent un traumatisme inaugural structurant toute la psychologie caillouesque — théorie dont <a class="wl" onclick="go('silex')">Silex la Philosophe</a> dit qu'elle <em>« n'explique pas grand-chose mais fait vendre beaucoup de livres »</em>.</p>
+
+<h2 class="s">3. Taille et implications sociales</h2>
+<p>La <i>Course au Choc</i> — pression sociale poussant les parents à réaliser le Coheurtal le plus violent possible — a engendré la <i>Compétition du Grand Heurt</i> lors du <i>Bal du Premier Choc</i>, dont le règlement de dix-sept pages rédigé par <strong>Ponce la Faluche</strong> est amendé chaque année dans une atmosphère que ladite Ponce qualifie de <em>« constructive et légèrement effervescente »</em>.</p>
+
+<h2 class="s">4. Médecine néonatale</h2>
+<p>Les <i>sages-pierres</i> de l'ordre des <i>Ponces</i> sont les spécialistes de l'accompagnement néonatal. Leur principal défi : préparer un sol d'atterrissage adapté sans savoir où le nouveau-né va apparaître. <strong>Calcaire Doux</strong>, fondateur des <i>ponces volantes</i> et titulaire de l'Ordre du Bouchon de Silex, demeure la figure la plus aimée de la médecine lithique.</p>
+
+<h2 class="s">5. Témoignages</h2>
+<p><a class="wl" onclick="go('granit')">Granit le Grand</a>, après plusieurs verres de limon fermenté grand cru : <em>« Je me souviens du choc. C'est notre premier souvenir commun, notre premier acte de résistance à la gravité. Et nous tombons quand même. C'est peut-être pour ça que nous sommes si durs. Ou alors c'est le limon. Probablement les deux. »</em></p>
+<p style="margin-top:16px"><a class="wl" onclick="go('coheurtal')">← Le Coheurtal</a> · <a class="wl" onclick="go('accueil')">Histoire des cailloux</a></p>
+</div>
+
+<!-- ===== DÉBÂCLE ===== -->
+<div class="pg" id="pg-debacle">
+<h1 class="pt">La Débâcle Initiale</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+<div class="ib">
+  <div class="ibt">La Débâcle Initiale</div>
+  <div class="ibimg"><svg viewBox="0 0 260 130" fill="none">
+    <rect width="260" height="130" fill="#7a5a3a"/>
+    <rect x="0" y="70" width="260" height="60" fill="#6a4a2a"/>
+    <rect x="0" y="70" width="260" height="8" fill="#8a6a3a"/>
+    <!-- morceaux de terre refoulés vers le bas -->
+    <ellipse cx="40" cy="62" rx="14" ry="10" fill="#906040" opacity=".7"/>
+    <ellipse cx="90" cy="58" rx="12" ry="9" fill="#906040" opacity=".7"/>
+    <ellipse cx="140" cy="61" rx="13" ry="9" fill="#906040" opacity=".7"/>
+    <ellipse cx="190" cy="59" rx="11" ry="8" fill="#906040" opacity=".7"/>
+    <ellipse cx="230" cy="63" rx="10" ry="8" fill="#906040" opacity=".7"/>
+    <!-- flèches vers le bas -->
+    <path d="M40 74 L40 82" stroke="#c84040" stroke-width="2"/><path d="M37 80 L40 84 L43 80" stroke="#c84040" stroke-width="1.5" fill="none"/>
+    <path d="M90 69 L90 78" stroke="#c84040" stroke-width="2"/><path d="M87 75 L90 80 L93 75" stroke="#c84040" stroke-width="1.5" fill="none"/>
+    <path d="M140 72 L140 80" stroke="#c84040" stroke-width="2"/><path d="M137 77 L140 82 L143 77" stroke="#c84040" stroke-width="1.5" fill="none"/>
+    <path d="M190 69 L190 78" stroke="#c84040" stroke-width="2"/><path d="M187 75 L190 80 L193 75" stroke="#c84040" stroke-width="1.5" fill="none"/>
+    <!-- gardes-racines en surface -->
+    <rect x="10" y="48" width="8" height="18" fill="#805840"/><ellipse cx="14" cy="46" rx="5" ry="5" fill="#705030"/>
+    <rect x="60" y="44" width="8" height="22" fill="#805840"/><ellipse cx="64" cy="42" rx="5" ry="5" fill="#705030"/>
+    <rect x="110" y="46" width="8" height="20" fill="#805840"/><ellipse cx="114" cy="44" rx="5" ry="5" fill="#705030"/>
+    <rect x="160" y="44" width="8" height="22" fill="#805840"/><ellipse cx="164" cy="42" rx="5" ry="5" fill="#705030"/>
+    <rect x="210" y="47" width="8" height="19" fill="#805840"/><ellipse cx="214" cy="45" rx="5" ry="5" fill="#705030"/>
+    <!-- lances -->
+    <line x1="14" y1="36" x2="14" y2="46" stroke="#a08050" stroke-width="2"/>
+    <line x1="64" y1="32" x2="64" y2="42" stroke="#a08050" stroke-width="2"/>
+    <line x1="114" y1="34" x2="114" y2="44" stroke="#a08050" stroke-width="2"/>
+    <line x1="164" y1="32" x2="164" y2="42" stroke="#a08050" stroke-width="2"/>
+    <line x1="214" y1="35" x2="214" y2="45" stroke="#a08050" stroke-width="2"/>
+    <!-- poids de surface qui écrase -->
+    <rect x="0" y="18" width="260" height="22" fill="#c8b090" opacity=".5"/>
+    <text x="130" y="32" font-size="8" fill="#5a3820" text-anchor="middle" font-family="sans-serif">CONTRE-PRESSION TOTALE</text>
+    <!-- flèches de pression vers le bas -->
+    <path d="M30 40 L30 48" stroke="#804020" stroke-width="2"/><path d="M80 40 L80 48" stroke="#804020" stroke-width="2"/>
+    <path d="M130 40 L130 48" stroke="#804020" stroke-width="2"/><path d="M180 40 L180 48" stroke="#804020" stroke-width="2"/><path d="M230 40 L230 48" stroke="#804020" stroke-width="2"/>
+    <text x="130" y="12" font-size="9" fill="#f0d8a0" text-anchor="middle" font-family="Georgia,serif">An 1821 — Défaite des révolutionnaires</text>
+  </svg></div>
+  <div class="ibc">La Contre-Pression Totale d'Argos Compactus<br>écrase la remontée révolutionnaire</div>
+  <table>
+    <tr><td>Date</td><td>An 1821 après le Terreau</td></tr>
+    <tr><td>Lieu</td><td>Plaines de Joncheterre</td></tr>
+    <tr><td>Issue</td><td>Défaite totale</td></tr>
+    <tr><td>Chef terrien</td><td>Général Argos Compactus</td></tr>
+    <tr><td>Chef révolutionnaire</td><td><a class="wl" onclick="go('rocaille')">Rocaille la Martyre</a></td></tr>
+  </table>
+</div>
+
+<div class="toc"><div class="toc-t">Sommaire</div><ol><li><a href="#">Contexte</a></li><li><a href="#">Déroulement</a></li><li><a href="#">La capture de Rocaille</a></li><li><a href="#">Conséquences paradoxales</a></li></ol></div>
+
+<div class="battle-schema">
+  <div class="battle-schema-title">⚔ Schéma tactique — La Débâcle Initiale (An 1821)</div>
+  <svg viewBox="0 0 520 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- fond -->
+    <rect width="520" height="200" fill="#f5f0e8"/>
+    <!-- zones -->
+    <rect x="0" y="0" width="520" height="80" fill="#d4c8a8" opacity=".4"/>
+    <rect x="0" y="80" width="520" height="120" fill="#a08060" opacity=".3"/>
+    <text x="10" y="18" font-size="10" fill="#5a4030" font-family="sans-serif" font-weight="bold">SURFACE</text>
+    <text x="10" y="100" font-size="10" fill="#5a4030" font-family="sans-serif" font-weight="bold">PROFONDEURS</text>
+    <!-- ligne de surface -->
+    <line x1="0" y1="80" x2="520" y2="80" stroke="#8a6040" stroke-width="2" stroke-dasharray="4,2"/>
+    <!-- Gardes-Racines en surface (rouge) -->
+    <rect x="30" y="50" width="12" height="26" fill="#c84040"/><ellipse cx="36" cy="48" rx="7" ry="6" fill="#a03030"/>
+    <rect x="90" y="48" width="12" height="28" fill="#c84040"/><ellipse cx="96" cy="46" rx="7" ry="6" fill="#a03030"/>
+    <rect x="150" y="50" width="12" height="26" fill="#c84040"/><ellipse cx="156" cy="48" rx="7" ry="6" fill="#a03030"/>
+    <rect x="210" y="48" width="12" height="28" fill="#c84040"/><ellipse cx="216" cy="46" rx="7" ry="6" fill="#a03030"/>
+    <rect x="270" y="50" width="12" height="26" fill="#c84040"/><ellipse cx="276" cy="48" rx="7" ry="6" fill="#a03030"/>
+    <rect x="330" y="48" width="12" height="28" fill="#c84040"/><ellipse cx="336" cy="46" rx="7" ry="6" fill="#a03030"/>
+    <rect x="390" y="50" width="12" height="26" fill="#c84040"/><ellipse cx="396" cy="48" rx="7" ry="6" fill="#a03030"/>
+    <rect x="450" y="48" width="12" height="28" fill="#c84040"/><ellipse cx="456" cy="46" rx="7" ry="6" fill="#a03030"/>
+    <!-- étiquette gardes -->
+    <rect x="180" y="20" width="160" height="16" rx="3" fill="#c84040" opacity=".8"/>
+    <text x="260" y="31" font-size="9" fill="white" text-anchor="middle" font-family="sans-serif">Armée des Gardes-Racines</text>
+    <!-- flèches de pression vers le bas -->
+    <path d="M36 78 L36 90" stroke="#c84040" stroke-width="2"/><path d="M33 87 L36 92 L39 87" fill="#c84040"/>
+    <path d="M96 78 L96 90" stroke="#c84040" stroke-width="2"/><path d="M93 87 L96 92 L99 87" fill="#c84040"/>
+    <path d="M156 78 L156 90" stroke="#c84040" stroke-width="2"/><path d="M153 87 L156 92 L159 87" fill="#c84040"/>
+    <path d="M216 78 L216 90" stroke="#c84040" stroke-width="2"/><path d="M213 87 L216 92 L219 87" fill="#c84040"/>
+    <path d="M276 78 L276 90" stroke="#c84040" stroke-width="2"/><path d="M273 87 L276 92 L279 87" fill="#c84040"/>
+    <path d="M336 78 L336 90" stroke="#c84040" stroke-width="2"/><path d="M333 87 L336 92 L339 87" fill="#c84040"/>
+    <path d="M396 78 L396 90" stroke="#c84040" stroke-width="2"/><path d="M393 87 L396 92 L399 87" fill="#c84040"/>
+    <path d="M456 78 L456 90" stroke="#c84040" stroke-width="2"/><path d="M453 87 L456 92 L459 87" fill="#c84040"/>
+    <!-- révolutionnaires qui remontent (bleu) -->
+    <ellipse cx="60" cy="130" rx="14" ry="10" fill="#4070a0" opacity=".8"/>
+    <ellipse cx="120" cy="120" rx="12" ry="9" fill="#4070a0" opacity=".8"/>
+    <ellipse cx="180" cy="125" rx="13" ry="9" fill="#4070a0" opacity=".8"/>
+    <ellipse cx="240" cy="118" rx="14" ry="10" fill="#4070a0" opacity=".8"/>
+    <ellipse cx="300" cy="122" rx="12" ry="9" fill="#4070a0" opacity=".8"/>
+    <ellipse cx="360" cy="128" rx="13" ry="9" fill="#4070a0" opacity=".8"/>
+    <ellipse cx="420" cy="120" rx="11" ry="8" fill="#4070a0" opacity=".8"/>
+    <ellipse cx="480" cy="125" rx="12" ry="9" fill="#4070a0" opacity=".8"/>
+    <!-- flèches révolutionnaires vers le haut -->
+    <path d="M60 118 L60 100" stroke="#4070a0" stroke-width="2"/><path d="M57 103 L60 98 L63 103" fill="#4070a0"/>
+    <path d="M120 109 L120 92" stroke="#4070a0" stroke-width="2"/><path d="M117 95 L120 90 L123 95" fill="#4070a0"/>
+    <path d="M240 106 L240 90" stroke="#4070a0" stroke-width="2"/><path d="M237 93 L240 88 L243 93" fill="#4070a0"/>
+    <!-- Rocaille étiquette -->
+    <ellipse cx="240" cy="118" rx="14" ry="10" fill="#6090c0"/>
+    <rect x="220" y="155" width="72" height="14" rx="3" fill="#4070a0" opacity=".8"/>
+    <text x="256" y="165" font-size="9" fill="white" text-anchor="middle" font-family="sans-serif">Rocaille (capturée)</text>
+    <line x1="240" y1="128" x2="256" y2="155" stroke="#4070a0" stroke-width="1" stroke-dasharray="2,2"/>
+    <!-- étiquette révolutionnaires -->
+    <rect x="370" y="155" width="130" height="14" rx="3" fill="#4070a0" opacity=".7"/>
+    <text x="435" y="165" font-size="9" fill="white" text-anchor="middle" font-family="sans-serif">Révolutionnaires (dispersés)</text>
+    <!-- résultat -->
+    <rect x="190" y="2" width="140" height="14" rx="3" fill="#804020" opacity=".0"/>
+  </svg>
+  <div class="battle-schema-legend">
+    <div class="leg-item"><div class="leg-dot" style="background:#c84040"></div> Gardes-Racines (forces royales)</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#4070a0"></div> Révolutionnaires des profondeurs</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#6090c0"></div> Rocaille la Martyre (commandante)</div>
+    <div class="leg-item" style="color:#804020">↓ Contre-Pression Totale &nbsp; ↑ Tentative de remontée</div>
+  </div>
+</div>
+
+<p>La <strong>Débâcle Initiale</strong> (an 1821) est la première tentative armée des profondeurs contre <a class="wl" onclick="go('lutum')">Lutum Potator</a>. Elle se solda par un échec complet — et Lutum Potator dans un bain de limon vieux millésime de trois jours. Paradoxalement, c'est de cet échec que naquit la stratégie victorieuse.</p>
+
+<h2 class="s">1. Contexte</h2>
+<p>Le renforcement de l'<i>Édit des Sept Mètres</i> en <i>Édit des Neuf Mètres</i> — décidé lors d'une soirée où Lutum confondait les profondeurs géologiques avec celles de sa coupe — fut la goutte de limon qui fit déborder la vasque. <a class="wl" onclick="go('rocaille')">Rocaille la Martyre</a> prit la tête d'un soulèvement avec la conviction et l'impétuosité de quelqu'un qui croit que la force de sa conviction peut compenser l'absence de dureté minérale.</p>
+
+<h2 class="s">2. Déroulement</h2>
+<p>Les révolutionnaires remontèrent en masse. Pendant quelques instants, cela faillit marcher — certains virent la lumière du jour pour la première fois, ce que les chroniques décrivent comme <em>« un moment d'une beauté bouleversante, qui dura exactement le temps que le Général Argos Compactus ordonne la Contre-Pression Totale »</em>. L'aristocratie entière s'écrasa sur la remontée. La masse molle céda.</p>
+
+<h2 class="s">3. La capture de Rocaille</h2>
+<p><a class="wl" onclick="go('rocaille')">Rocaille la Martyre</a> fut capturée et exposée dans une cage de racines au Palais de Surface — erreur fatale de Lutum, car Rocaille continua à recevoir des visiteurs et à organiser la résistance depuis sa cage. Elle refusait systématiquement le limon de cour, lui préférant l'eau de pluie — geste symbolique qui circula dans les profondeurs et alimenta considérablement la légende.</p>
+
+<h2 class="s">4. Conséquences paradoxales</h2>
+<p><a class="wl" onclick="go('galet')">Galet le Stratège</a>, simple soldat lors de la Débâcle, nota : <em>« Nous avons échoué parce que nous étions de la terre. La terre cède. Il nous faut devenir autre chose. »</em> Ces mots sont le germe intellectuel de la Grande Compaction. Sans la Débâcle, les cailloux n'auraient peut-être jamais existé.</p>
+<p style="margin-top:16px"><a class="wl" onclick="go('accueil')">← Histoire des cailloux</a> · <a class="wl" onclick="go('conseil')">Le Conseil du Limon →</a></p>
+</div>
+
+<!-- ===== CONSEIL ===== -->
+<div class="pg" id="pg-conseil">
+<h1 class="pt">Le Conseil du Limon</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+<div class="ib">
+  <div class="ibt">Le Conseil du Limon</div>
+  <div class="ibimg"><svg viewBox="0 0 260 130" fill="none">
+    <rect width="260" height="130" fill="#8a7860"/>
+    <!-- caverne souterraine -->
+    <ellipse cx="130" cy="140" rx="130" ry="80" fill="#6a5840"/>
+    <ellipse cx="130" cy="135" rx="115" ry="70" fill="#7a6850"/>
+    <!-- délégués en cercle -->
+    <ellipse cx="70" cy="90" rx="12" ry="9" fill="#8a7060"/>
+    <ellipse cx="110" cy="75" rx="12" ry="9" fill="#9a8070"/>
+    <ellipse cx="150" cy="73" rx="13" ry="10" fill="#9a8070"/>
+    <ellipse cx="190" cy="78" rx="12" ry="9" fill="#8a7060"/>
+    <ellipse cx="80" cy="105" rx="10" ry="8" fill="#807060"/>
+    <ellipse cx="180" cy="103" rx="10" ry="8" fill="#807060"/>
+    <!-- Galet au centre -->
+    <ellipse cx="130" cy="90" rx="16" ry="12" fill="#607880"/>
+    <ellipse cx="130" cy="89" rx="14" ry="10" fill="#809098"/>
+    <ellipse cx="126" cy="84" rx="4" ry="3" fill="#b0d0d8"/>
+    <!-- rayon de lumière idée -->
+    <path d="M130 72 L130 55" stroke="#c8a040" stroke-width="2" opacity=".8"/>
+    <circle cx="130" cy="50" r="8" fill="#f0c840" opacity=".7"/>
+    <path d="M122 44 L118 38" stroke="#f0c840" stroke-width="1.5" opacity=".7"/>
+    <path d="M138 44 L142 38" stroke="#f0c840" stroke-width="1.5" opacity=".7"/>
+    <path d="M120 50 L112 50" stroke="#f0c840" stroke-width="1.5" opacity=".7"/>
+    <path d="M140 50 L148 50" stroke="#f0c840" stroke-width="1.5" opacity=".7"/>
+    <!-- profondeur -->
+    <text x="130" y="15" font-size="9" fill="#f0d8a0" text-anchor="middle" font-family="Georgia,serif">An 1825 — −9 mètres, Joncheterre</text>
+    <!-- inscription sur paroi -->
+    <rect x="30" y="108" width="200" height="14" rx="2" fill="#5a4830" opacity=".8"/>
+    <text x="130" y="118" font-size="8" fill="#f0d8a0" text-anchor="middle" font-family="Georgia,serif" font-style="italic">« Nous partons mous. Nous reviendrons durs. »</text>
+  </svg></div>
+  <div class="ibc">Le Conseil du Limon, −9m,<br>Galet présente la Grande Compaction</div>
+  <table>
+    <tr><td>Date</td><td>An 1825 après le Terreau</td></tr>
+    <tr><td>Lieu</td><td>Couche −9m, Joncheterre</td></tr>
+    <tr><td>Participants</td><td>~200 délégués</td></tr>
+    <tr><td>Président</td><td><a class="wl" onclick="go('galet')">Galet le Stratège</a></td></tr>
+    <tr><td>Vote</td><td>Unanime</td></tr>
+    <tr><td>Boissons</td><td>Aucune (situation d'urgence)</td></tr>
+  </table>
+</div>
+<div class="toc"><div class="toc-t">Sommaire</div><ol><li><a href="#">Convocation</a></li><li><a href="#">Les factions</a></li><li><a href="#">Le Discours de la Dureté Nécessaire</a></li><li><a href="#">Le vote</a></li><li><a href="#">Héritage</a></li></ol></div>
+
+<div class="battle-schema">
+  <div class="battle-schema-title">📋 Schéma du Conseil du Limon — factions en présence (An 1825)</div>
+  <svg viewBox="0 0 520 180" fill="none">
+    <rect width="520" height="180" fill="#f5f0e8"/>
+    <!-- trois factions -->
+    <!-- modérés -->
+    <rect x="20" y="30" width="140" height="110" rx="6" fill="#d4c8a0" stroke="#b8a870" stroke-width="1.5"/>
+    <text x="90" y="50" font-size="10" fill="#5a4020" text-anchor="middle" font-family="sans-serif" font-weight="bold">MODÉRÉS</text>
+    <text x="90" y="64" font-size="8.5" fill="#5a4020" text-anchor="middle" font-family="sans-serif">DE SURFACE</text>
+    <text x="90" y="82" font-size="8" fill="#6a5030" text-anchor="middle" font-family="Georgia,serif" font-style="italic">« Remontons encore,</text>
+    <text x="90" y="93" font-size="8" fill="#6a5030" text-anchor="middle" font-family="Georgia,serif" font-style="italic">mieux organisés »</text>
+    <ellipse cx="60" cy="120" rx="12" ry="9" fill="#a09060"/><ellipse cx="90" cy="115" rx="12" ry="9" fill="#a09060"/><ellipse cx="120" cy="120" rx="11" ry="8" fill="#a09060"/>
+    <!-- attentistes -->
+    <rect x="190" y="30" width="140" height="110" rx="6" fill="#c8d4b0" stroke="#a0b880" stroke-width="1.5"/>
+    <text x="260" y="50" font-size="10" fill="#304020" text-anchor="middle" font-family="sans-serif" font-weight="bold">ATTENTISTES</text>
+    <text x="260" y="64" font-size="8.5" fill="#304020" text-anchor="middle" font-family="sans-serif">(minoritaires)</text>
+    <text x="260" y="82" font-size="8" fill="#406030" text-anchor="middle" font-family="Georgia,serif" font-style="italic">« Attendons que</text>
+    <text x="260" y="93" font-size="8" fill="#406030" text-anchor="middle" font-family="Georgia,serif" font-style="italic">l'armée s'affaiblisse »</text>
+    <ellipse cx="240" cy="120" rx="11" ry="8" fill="#90a870"/><ellipse cx="270" cy="115" rx="11" ry="8" fill="#90a870"/><ellipse cx="295" cy="121" rx="10" ry="8" fill="#90a870"/>
+    <!-- galet / compaction -->
+    <rect x="360" y="30" width="140" height="110" rx="6" fill="#b0c8d8" stroke="#8098b0" stroke-width="1.5"/>
+    <text x="430" y="50" font-size="10" fill="#203040" text-anchor="middle" font-family="sans-serif" font-weight="bold">GALET</text>
+    <text x="430" y="64" font-size="8.5" fill="#203040" text-anchor="middle" font-family="sans-serif">« Changeons de nature »</text>
+    <text x="430" y="82" font-size="8" fill="#304050" text-anchor="middle" font-family="Georgia,serif" font-style="italic">« Devenons durs,</text>
+    <text x="430" y="93" font-size="8" fill="#304050" text-anchor="middle" font-family="Georgia,serif" font-style="italic">devenons cailloux »</text>
+    <ellipse cx="415" cy="120" rx="13" ry="10" fill="#607880"/><ellipse cx="445" cy="117" rx="11" ry="8" fill="#809098"/>
+    <!-- résultat vote -->
+    <rect x="150" y="155" width="220" height="20" rx="4" fill="#4a7040" opacity=".9"/>
+    <text x="260" y="168" font-size="9" fill="white" text-anchor="middle" font-family="sans-serif" font-weight="bold">VOTE FINAL : UNANIMITÉ pour la Grande Compaction</text>
+    <!-- flèches vers résultat -->
+    <path d="M90 142 Q90 160 150 165" stroke="#a09060" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+    <path d="M260 142 L260 155" stroke="#90a870" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+    <path d="M430 142 Q430 160 370 165" stroke="#607880" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+  </svg>
+  <div class="battle-schema-legend">
+    <div class="leg-item"><div class="leg-dot" style="background:#a09060"></div> Modérés de Surface</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#90a870"></div> Attentistes</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#607880"></div> Faction de Galet (Grande Compaction)</div>
+  </div>
+</div>
+
+<p>Le <strong>Conseil du Limon</strong> tenu à neuf mètres de profondeur en l'an 1825 est le premier acte démocratique de l'histoire caillouesque — ce qui est d'autant plus remarquable qu'il se tint avant même que les cailloux n'existent, dans une atmosphère que les participants décrivirent unanimement comme <em>« sobre, ce qui n'était pas coutume »</em>, aucun limon fermenté n'ayant pu être acheminé à cette profondeur.</p>
+
+<h2 class="s">1. Convocation</h2>
+<p><a class="wl" onclick="go('galet')">Galet le Stratège</a> avait passé quatre ans à parcourir les profondeurs, collectant témoignages et échantillons de terre naturellement comprimée. Il insista dans ses lettres de convocation sur l'absence de limon — mesure que les délégués accueillirent avec une résignation unanime.</p>
+
+<h2 class="s">2. Les factions en présence</h2>
+<p>Les <i>Modérés de Surface</i> plaidaient pour une nouvelle remontée. Les <i>Attentistes</i> préféraient l'expectative. Les partisans de Galet portaient l'idée de changer de nature — notion que beaucoup trouvèrent d'abord franchement extravagante, <em>« le genre d'idée qui passe beaucoup mieux avec un bon limon vieux. Dommage qu'il n'y en ait pas eu »</em>.</p>
+
+<h2 class="s">3. Le Discours de la Dureté Nécessaire</h2>
+<p>Galet montra ses échantillons de terre naturellement comprimée. <em>« Voilà ce que nous devons devenir. Pas plus grands. Pas plus nombreux. Différents. Durs. »</em> La salle fut silencieuse. Puis quelqu'un dit qu'il aurait vraiment bien besoin d'un verre pour encaisser ça, et l'unanimité fut faite.</p>
+
+<h2 class="s">4. Le vote et l'inscription</h2>
+<p>Avant de se séparer, les délégués gravèrent dans la paroi par pression collective — première gravure jamais réalisée — les mots qui ornent depuis l'entrée de chaque école lithique et le fond de chaque chope de la <i>Confrérie des Roches en Goguette</i> : <em>« Nous partons mous. Nous reviendrons durs. »</em></p>
+
+<h2 class="s">5. Héritage démocratique</h2>
+<p>Les <i>Journées du Limon Sec</i>, célébrées chaque année en hommage aux pères fondateurs, sont invariablement suivies de soirées de rattrapage dont la durée dépasse toujours largement celle des assemblées elles-mêmes.</p>
+<p style="margin-top:16px"><a class="wl" onclick="go('debacle')">← La Débâcle Initiale</a> · <a class="wl" onclick="go('broyage')">Le Broyage de Schiste →</a></p>
+</div>
+
+<!-- ===== BROYAGE ===== -->
+<div class="pg" id="pg-broyage">
+<h1 class="pt">Le Broyage de Schiste</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+<div class="ib">
+  <div class="ibt">Le Broyage de Schiste</div>
+  <div class="ibimg"><svg viewBox="0 0 260 130" fill="none">
+    <rect width="260" height="130" fill="#7a6050"/>
+    <rect x="0" y="75" width="260" height="55" fill="#5a4030"/>
+    <rect x="0" y="75" width="260" height="8" fill="#6a5040"/>
+    <!-- cailloux en formation cunéiforme -->
+    <!-- pointe avant -->
+    <ellipse cx="130" cy="68" rx="20" ry="15" fill="#7a6550"/><ellipse cx="130" cy="67" rx="18" ry="13" fill="#b8a48a"/>
+    <!-- deuxième rang -->
+    <ellipse cx="95" cy="78" rx="17" ry="13" fill="#7a6550"/><ellipse cx="95" cy="77" rx="15" ry="11" fill="#a89070"/>
+    <ellipse cx="165" cy="78" rx="17" ry="13" fill="#7a6550"/><ellipse cx="165" cy="77" rx="15" ry="11" fill="#9e8570"/>
+    <!-- troisième rang -->
+    <ellipse cx="60" cy="88" rx="15" ry="11" fill="#7a6550"/><ellipse cx="60" cy="87" rx="13" ry="9" fill="#9e8570"/>
+    <ellipse cx="200" cy="88" rx="15" ry="11" fill="#7a6550"/><ellipse cx="200" cy="87" rx="13" ry="9" fill="#9e8570"/>
+    <!-- gardes qui fuient -->
+    <rect x="20" y="45" width="7" height="20" fill="#c84040" opacity=".6"/>
+    <rect x="35" y="40" width="7" height="22" fill="#c84040" opacity=".5"/>
+    <!-- schiste broyé -->
+    <ellipse cx="230" cy="58" rx="8" ry="6" fill="#888" opacity=".3"/>
+    <ellipse cx="245" cy="52" rx="5" ry="4" fill="#888" opacity=".3"/>
+    <ellipse cx="238" cy="65" rx="6" ry="4" fill="#888" opacity=".2"/>
+    <!-- flèche de la formation -->
+    <path d="M130 50 L130 35" stroke="#c8a040" stroke-width="2"/>
+    <path d="M127 38 L130 33 L133 38" fill="#c8a040"/>
+    <text x="130" y="15" font-size="9" fill="#f0d8a0" text-anchor="middle" font-family="Georgia,serif">An 1831 — Formation cunéiforme</text>
+  </svg></div>
+  <div class="ibc">La formation cunéiforme des cailloux<br>perçant les rangs des Gardes-Racines</div>
+  <table>
+    <tr><td>Date</td><td>An 1831 après le Terreau</td></tr>
+    <tr><td>Lieu</td><td>Plaines centrales, Joncheterre</td></tr>
+    <tr><td>Issue</td><td>Victoire décisive des cailloux</td></tr>
+    <tr><td>Chef cailloux</td><td><a class="wl" onclick="go('galet')">Galet le Stratège</a></td></tr>
+    <tr><td>Général terrien</td><td>Schiste, broyé</td></tr>
+  </table>
+</div>
+
+<div class="toc"><div class="toc-t">Sommaire</div><ol><li><a href="#">Préparation</a></li><li><a href="#">La remontée</a></li><li><a href="#">Le choc</a></li><li><a href="#">La déroute</a></li><li><a href="#">Lendemains</a></li></ol></div>
+
+<div class="battle-schema">
+  <div class="battle-schema-title">⚔ Schéma tactique — Le Broyage de Schiste (An 1831) · Phase 1 : La remontée en formation cunéiforme</div>
+  <svg viewBox="0 0 520 200" fill="none">
+    <rect width="520" height="200" fill="#f5f0e8"/>
+    <rect x="0" y="0" width="520" height="85" fill="#d4c8a8" opacity=".4"/>
+    <rect x="0" y="85" width="520" height="115" fill="#a08060" opacity=".3"/>
+    <line x1="0" y1="85" x2="520" y2="85" stroke="#8a6040" stroke-width="2" stroke-dasharray="4,2"/>
+    <text x="10" y="18" font-size="10" fill="#5a4030" font-family="sans-serif" font-weight="bold">SURFACE</text>
+    <text x="10" y="105" font-size="10" fill="#5a4030" font-family="sans-serif" font-weight="bold">PROFONDEURS</text>
+    <!-- Gardes-Racines désorganisés -->
+    <rect x="30" y="55" width="10" height="26" fill="#c84040" opacity=".7"/><ellipse cx="35" cy="53" rx="6" ry="5" fill="#a03030" opacity=".7"/>
+    <rect x="80" y="50" width="10" height="30" fill="#c84040" opacity=".6"/><ellipse cx="85" cy="48" rx="6" ry="5" fill="#a03030" opacity=".6"/>
+    <rect x="380" y="52" width="10" height="28" fill="#c84040" opacity=".7"/><ellipse cx="385" cy="50" rx="6" ry="5" fill="#a03030" opacity=".7"/>
+    <rect x="430" y="55" width="10" height="26" fill="#c84040" opacity=".6"/><ellipse cx="435" cy="53" rx="6" ry="5" fill="#a03030" opacity=".6"/>
+    <rect x="480" y="50" width="10" height="30" fill="#c84040" opacity=".5"/><ellipse cx="485" cy="48" rx="6" ry="5" fill="#a03030" opacity=".5"/>
+    <!-- Schiste broyé -->
+    <ellipse cx="240" cy="58" rx="8" ry="6" fill="#888" opacity=".4"/>
+    <ellipse cx="255" cy="52" rx="6" ry="5" fill="#888" opacity=".3"/>
+    <ellipse cx="248" cy="65" rx="7" ry="5" fill="#888" opacity=".3"/>
+    <text x="249" y="78" font-size="8" fill="#804020" text-anchor="middle" font-family="sans-serif">Schiste (broyé)</text>
+    <!-- formation cunéiforme cailloux -->
+    <!-- pointe -->
+    <ellipse cx="260" cy="100" rx="18" ry="13" fill="#607880"/><ellipse cx="260" cy="99" rx="16" ry="11" fill="#809098"/>
+    <!-- 2e rang -->
+    <ellipse cx="225" cy="115" rx="16" ry="12" fill="#7a6550"/><ellipse cx="225" cy="114" rx="14" ry="10" fill="#9e8570"/>
+    <ellipse cx="295" cy="115" rx="16" ry="12" fill="#7a6550"/><ellipse cx="295" cy="114" rx="14" ry="10" fill="#9e8570"/>
+    <!-- 3e rang -->
+    <ellipse cx="192" cy="130" rx="14" ry="11" fill="#7a6550"/><ellipse cx="192" cy="129" rx="12" ry="9" fill="#9e8570"/>
+    <ellipse cx="328" cy="130" rx="14" ry="11" fill="#7a6550"/><ellipse cx="328" cy="129" rx="12" ry="9" fill="#9e8570"/>
+    <!-- 4e rang -->
+    <ellipse cx="162" cy="145" rx="13" ry="10" fill="#7a6550"/>
+    <ellipse cx="358" cy="145" rx="13" ry="10" fill="#7a6550"/>
+    <ellipse cx="260" cy="145" rx="12" ry="9" fill="#7a6550"/>
+    <!-- flèche direction -->
+    <path d="M260 85 L260 60" stroke="#c8a040" stroke-width="2.5"/>
+    <path d="M255 63 L260 57 L265 63" fill="#c8a040"/>
+    <!-- étiquettes -->
+    <rect x="195" y="158" width="130" height="14" rx="3" fill="#607880" opacity=".8"/>
+    <text x="260" y="168" font-size="9" fill="white" text-anchor="middle" font-family="sans-serif">Formation cunéiforme — Galet</text>
+    <rect x="185" y="42" width="130" height="14" rx="3" fill="#c84040" opacity=".7"/>
+    <text x="250" y="52" font-size="9" fill="white" text-anchor="middle" font-family="sans-serif">Gardes-Racines (déroute)</text>
+    <!-- inondation -->
+    <rect x="0" y="0" width="520" height="6" fill="#5080a8" opacity=".4"/>
+    <text x="260" y="5" font-size="7" fill="#3060a0" text-anchor="middle" font-family="sans-serif">Inondation (avantage tactique)</text>
+  </svg>
+  <div class="battle-schema-legend">
+    <div class="leg-item"><div class="leg-dot" style="background:#607880"></div> Galet le Stratège (pointe)</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#9e8570"></div> Cailloux révolutionnaires</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#c84040"></div> Gardes-Racines (en déroute)</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#888"></div> Général Schiste (broyé)</div>
+  </div>
+</div>
+
+<p>Le <strong>Broyage de Schiste</strong> (an 1831) est la première victoire militaire des cailloux. Son nom vient du général terrien <strong>Schiste</strong>, commandant en second des Gardes-Racines, littéralement broyé lors des combats — premier usage militaire documenté d'un caillou comme arme.</p>
+
+<h2 class="s">1. Préparation</h2>
+<p>Six ans de Grande Compaction dans les profondeurs. Les révolutionnaires se pressèrent mutuellement avec une intensité que certains témoins qualifièrent de <em>« extraordinairement intime pour une opération militaire »</em>. <a class="wl" onclick="go('galet')">Galet le Stratège</a> organisa les premiers cailloux en formations cunéiformes, développant sa tactique dans le traité <i>De l'Art de Se Durcir à Point</i>, dont le titre fit couler beaucoup d'encre dans les cercles académiques.</p>
+
+<h2 class="s">2. La remontée</h2>
+<p>Le jour choisi correspondait au pic d'une inondation intense — Galet avait étudié six ans les cycles pluvieux de Joncheterre pour identifier ce moment précis, travail que ses biographes comparent à celui d'un grand vigneron lisant son terroir, à la différence que l'enjeu n'était pas un grand millésime mais la libération d'une espèce entière.</p>
+
+<h2 class="s">3. Le choc</h2>
+<p>La Contre-Pression Totale tomba sur des cailloux cette fois — et les cailloux ne cèdent pas. Schiste fut broyé en première ligne. Le bruit fut entendu jusqu'au Palais de Surface. Lutum Potator renversa sa coupe de limon, ce qui constitue pour lui l'expression maximale de la consternation.</p>
+
+<h2 class="s">4. La déroute et les célébrations</h2>
+<p>La déroute fut totale. Les célébrations qui suivirent furent arrosées de limon fermenté en quantité telle que le souvenir précis des deux jours suivants reste, dans les archives, désespérément lacunaire.</p>
+<p style="margin-top:16px"><a class="wl" onclick="go('conseil')">← Le Conseil du Limon</a> · <a class="wl" onclick="go('riviere')">La Bataille de la Rivière →</a></p>
+</div>
+
+<!-- ===== RIVIÈRE ===== -->
+<div class="pg" id="pg-riviere">
+<h1 class="pt">La Bataille de la Rivière</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+<div class="ib">
+  <div class="ibt">Bataille de la Rivière</div>
+  <div class="ibimg"><svg viewBox="0 0 260 130" fill="none">
+    <rect width="260" height="130" fill="#4a6080"/>
+    <!-- rivière en crue -->
+    <path d="M0 55 Q20 45 50 52 Q90 60 130 50 Q170 40 210 52 Q240 58 260 50 L260 130 L0 130 Z" fill="#3a5878"/>
+    <path d="M0 50 Q20 40 50 47 Q90 55 130 45 Q170 35 210 47 Q240 53 260 45" stroke="#6090b8" stroke-width="2" fill="none"/>
+    <!-- rive gauche avec Rocaille -->
+    <rect x="0" y="0" width="70" height="55" fill="#6a8a58"/>
+    <ellipse cx="35" cy="40" rx="14" ry="10" fill="#906050"/>
+    <ellipse cx="35" cy="39" rx="12" ry="8" fill="#b07860"/>
+    <text x="35" y="20" font-size="7" fill="#f0d8a0" text-anchor="middle" font-family="Georgia,serif">Rocaille</text>
+    <!-- rive droite avec Galet -->
+    <rect x="190" y="0" width="70" height="55" fill="#6a8a58"/>
+    <ellipse cx="225" cy="40" rx="14" ry="10" fill="#607880"/>
+    <ellipse cx="225" cy="39" rx="12" ry="8" fill="#809098"/>
+    <text x="225" y="20" font-size="7" fill="#f0d8a0" text-anchor="middle" font-family="Georgia,serif">Galet</text>
+    <!-- cailloux en formation -->
+    <ellipse cx="55" cy="48" rx="10" ry="7" fill="#9e8570"/>
+    <ellipse cx="72" cy="44" rx="9" ry="6" fill="#9e8570"/>
+    <ellipse cx="205" cy="48" rx="10" ry="7" fill="#9e8570"/>
+    <ellipse cx="188" cy="44" rx="9" ry="6" fill="#9e8570"/>
+    <!-- Lutum qui coule -->
+    <ellipse cx="130" cy="80" rx="10" ry="8" fill="#4a3520" opacity=".8"/>
+    <ellipse cx="130" cy="79" rx="9" ry="7" fill="#6b4c2a" opacity=".9"/>
+    <path d="M126 70 L128 65 L130 68 L132 65 L134 70 Z" fill="#c8a020" opacity=".5"/>
+    <!-- bulles -->
+    <circle cx="118" cy="68" r="3" fill="#6090b8" opacity=".5"/>
+    <circle cx="142" cy="72" r="2" fill="#6090b8" opacity=".4"/>
+    <circle cx="125" cy="63" r="2" fill="#6090b8" opacity=".4"/>
+    <text x="130" y="15" font-size="9" fill="#f0d8a0" text-anchor="middle" font-family="Georgia,serif">An 1833 — La Bourbière en crue</text>
+  </svg></div>
+  <div class="ibc">La noyade de Lutum Potator<br>pris en tenaille, Bourbière en crue</div>
+  <table>
+    <tr><td>Date</td><td>An 1833 après le Terreau</td></tr>
+    <tr><td>Lieu</td><td>La Bourbière, Joncheterre</td></tr>
+    <tr><td>Issue</td><td>Victoire totale · Fin de la monarchie</td></tr>
+    <tr><td>Chefs cailloux</td><td>Galet (rive droite)<br>Rocaille (rive gauche)</td></tr>
+    <tr><td>Célébration</td><td>Jour de la Compaction</td></tr>
+  </table>
+</div>
+
+<div class="toc"><div class="toc-t">Sommaire</div><ol><li><a href="#">Situation</a></li><li><a href="#">La fuite du roi</a></li><li><a href="#">L'encerclement</a></li><li><a href="#">La noyade</a></li><li><a href="#">L'après</a></li></ol></div>
+
+<div class="battle-schema">
+  <div class="battle-schema-title">⚔ Schéma tactique — La Bataille de la Rivière (An 1833) · L'encerclement final</div>
+  <svg viewBox="0 0 520 220" fill="none">
+    <rect width="520" height="220" fill="#f5f0e8"/>
+    <!-- rive gauche -->
+    <rect x="0" y="0" width="150" height="220" fill="#7a9a68" opacity=".3"/>
+    <!-- rive droite -->
+    <rect x="370" y="0" width="150" height="220" fill="#7a9a68" opacity=".3"/>
+    <!-- rivière -->
+    <rect x="150" y="0" width="220" height="220" fill="#5080a8" opacity=".3"/>
+    <text x="260" y="18" font-size="10" fill="#3060a0" text-anchor="middle" font-family="sans-serif" font-weight="bold">LA BOURBIÈRE (en crue)</text>
+    <!-- lignes de rive -->
+    <line x1="150" y1="0" x2="150" y2="220" stroke="#3a6888" stroke-width="2" stroke-dasharray="4,2"/>
+    <line x1="370" y1="0" x2="370" y2="220" stroke="#3a6888" stroke-width="2" stroke-dasharray="4,2"/>
+    <!-- cailloux rive gauche (Rocaille) -->
+    <ellipse cx="30" cy="100" rx="16" ry="12" fill="#906050"/><ellipse cx="30" cy="99" rx="14" ry="10" fill="#b07860"/>
+    <ellipse cx="70" cy="85" rx="13" ry="10" fill="#9e8570"/>
+    <ellipse cx="100" cy="95" rx="13" ry="10" fill="#9e8570"/>
+    <ellipse cx="120" cy="110" rx="12" ry="9" fill="#9e8570"/>
+    <ellipse cx="75" cy="115" rx="11" ry="8" fill="#9e8570"/>
+    <ellipse cx="40" cy="130" rx="12" ry="9" fill="#9e8570"/>
+    <!-- flèches rive gauche vers rivière -->
+    <path d="M125 110 L148 110" stroke="#906050" stroke-width="2"/><path d="M144 107 L150 110 L144 113" fill="#906050"/>
+    <text x="75" y="165" font-size="9" fill="#785040" text-anchor="middle" font-family="sans-serif" font-weight="bold">Rocaille + forces</text>
+    <text x="75" y="177" font-size="9" fill="#785040" text-anchor="middle" font-family="sans-serif">(rive gauche)</text>
+    <!-- cailloux rive droite (Galet) -->
+    <ellipse cx="490" cy="100" rx="16" ry="12" fill="#607880"/><ellipse cx="490" cy="99" rx="14" ry="10" fill="#809098"/>
+    <ellipse cx="450" cy="85" rx="13" ry="10" fill="#9e8570"/>
+    <ellipse cx="420" cy="95" rx="13" ry="10" fill="#9e8570"/>
+    <ellipse cx="400" cy="112" rx="12" ry="9" fill="#9e8570"/>
+    <ellipse cx="445" cy="118" rx="11" ry="8" fill="#9e8570"/>
+    <ellipse cx="480" cy="130" rx="12" ry="9" fill="#9e8570"/>
+    <!-- flèches rive droite vers rivière -->
+    <path d="M395 112 L372 112" stroke="#607880" stroke-width="2"/><path d="M376 109 L370 112 L376 115" fill="#607880"/>
+    <text x="445" y="165" font-size="9" fill="#405870" text-anchor="middle" font-family="sans-serif" font-weight="bold">Galet + forces</text>
+    <text x="445" y="177" font-size="9" fill="#405870" text-anchor="middle" font-family="sans-serif">(rive droite)</text>
+    <!-- Lutum dans la rivière -->
+    <ellipse cx="260" cy="100" rx="20" ry="15" fill="#4a3520" opacity=".85"/>
+    <ellipse cx="260" cy="99" rx="18" ry="13" fill="#6b4c2a" opacity=".9"/>
+    <ellipse cx="255" cy="93" rx="6" ry="4" fill="#8a6340"/>
+    <!-- couronne qui coule -->
+    <path d="M253 86 L256 79 L260 84 L264 79 L267 86 Z" fill="#c8a020" opacity=".6"/>
+    <!-- flèches vers le bas (noie) -->
+    <path d="M260 115 L260 130" stroke="#c84040" stroke-width="2" stroke-dasharray="3,2"/>
+    <path d="M257 127 L260 133 L263 127" fill="#c84040"/>
+    <text x="260" y="155" font-size="9" fill="#804020" text-anchor="middle" font-family="sans-serif" font-weight="bold">Lutum Potator</text>
+    <text x="260" y="167" font-size="8" fill="#804020" text-anchor="middle" font-family="sans-serif">(en train de couler)</text>
+    <!-- aristocratie aussi -->
+    <ellipse cx="220" cy="120" rx="8" ry="6" fill="#4a3520" opacity=".5"/>
+    <ellipse cx="295" cy="115" rx="7" ry="5" fill="#4a3520" opacity=".5"/>
+    <ellipse cx="240" cy="135" rx="7" ry="5" fill="#4a3520" opacity=".4"/>
+    <text x="260" y="195" font-size="8" fill="#604030" text-anchor="middle" font-family="Georgia,serif" font-style="italic">Aristocratie terrienne (noyée)</text>
+    <!-- flèches d'encerclement -->
+    <path d="M140 90 Q155 85 165 95" stroke="#c84040" stroke-width="1.5" fill="none" stroke-dasharray="2,2"/>
+    <path d="M380 90 Q365 85 355 95" stroke="#c84040" stroke-width="1.5" fill="none" stroke-dasharray="2,2"/>
+    <!-- Calcaire le Vineux qui débouche -->
+    <rect x="175" y="30" width="170" height="24" rx="4" fill="#a08040" opacity=".7"/>
+    <text x="260" y="45" font-size="8.5" fill="#f8e8b0" text-anchor="middle" font-family="Georgia,serif" font-style="italic">Calcaire le Vineux : déjà en train de déboucher</text>
+  </svg>
+  <div class="battle-schema-legend">
+    <div class="leg-item"><div class="leg-dot" style="background:#906050"></div> Rocaille la Martyre (rive gauche)</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#607880"></div> Galet le Stratège (rive droite)</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#6b4c2a"></div> Lutum Potator (en train de couler)</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#5080a8"></div> La Bourbière en crue</div>
+  </div>
+</div>
+
+<p>La <strong>Bataille de la Rivière</strong> (an 1833) est le dernier affrontement de la révolution. Elle se conclut par la noyade de <a class="wl" onclick="go('lutum')">Lutum Potator</a> et de l'intégralité de l'aristocratie terrienne dans la Bourbière. La date est célébrée comme le <i>Jour de la Compaction</i> — fête nationale au cours de laquelle la consommation de limon fermenté atteint des sommets que la Commission Lithique surveille avec une inquiétude croissante et une efficacité décroissante.</p>
+
+<h2 class="s">1. Situation avant la bataille</h2>
+<p>L'armée décimée, les recrues raréfiées, le Palais assiégé. <a class="wl" onclick="go('argile')">Argile la Traîtresse</a> continuait à sourire à tout le monde. Lutum Potator, dans un état d'ébriété limoneuse que ses derniers chroniqueurs qualifièrent de <em>« serein »</em>, prit la décision de fuir vers la Bourbière.</p>
+
+<h2 class="s">2. La fuite et l'encerclement</h2>
+<p><a class="wl" onclick="go('galet')">Galet le Stratège</a> avait anticipé la fuite. <a class="wl" onclick="go('rocaille')">Rocaille la Martyre</a> prit la rive gauche, Galet la rive droite. <strong>Calcaire le Vineux</strong>, responsable des caves royales, fut le seul courtisan épargné — les révolutionnaires l'avaient discrètement informé qu'ils auraient besoin de lui pour les célébrations, information qu'il accueillit avec une sérénité parfaite.</p>
+
+<h2 class="s">3. La noyade</h2>
+<p>Lutum entra dans la Bourbière. Il ne flotta pas. La densité de 1833 ans d'accumulation et la violence du courant en crue eurent raison de lui. <a class="wl" onclick="go('argile')">Argile la Traîtresse</a> mourut en souriant, ce qui est soit très courageux soit très énigmatique — les historiens n'ont jamais tranché.</p>
+
+<h2 class="s">4. L'après</h2>
+<p>Galet prononça : <em>« Nous sommes partis mous. Nous sommes revenus durs. Nous ne redescendrons jamais. »</em> Rocaille ajouta : <em>« Maintenant on boit. »</em> Calcaire le Vineux avait déjà débouché les premières bouteilles. Les premiers Coheurtaux post-révolutionnaires produisirent une génération de nouveau-nés d'une taille remarquable, directement proportionnelle à la joie, au limon fermenté et à une intensité émotionnelle collective sans précédent.</p>
+<p style="margin-top:16px"><a class="wl" onclick="go('broyage')">← Le Broyage de Schiste</a> · <a class="wl" onclick="go('accueil')">Histoire des cailloux</a></p>
+</div>
+
+<!-- ===== PERSONNAGES ===== -->
+<div class="pg" id="pg-personnages">
+<h1 class="pt">Personnages célèbres</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+<p>Cette page recense les figures les plus marquantes de l'histoire caillouesque. Cliquez sur une fiche pour accéder à l'article complet.</p>
+<div class="pgrid">
+  <div class="pc" onclick="go('galet')"><div class="pav"><svg viewBox="0 0 60 60" fill="none"><ellipse cx="30" cy="40" rx="20" ry="15" fill="#708890"/><ellipse cx="30" cy="39" rx="18" ry="13" fill="#90a8b0"/><circle cx="30" cy="21" r="9" fill="#607880"/><circle cx="30" cy="20" r="8" fill="#809098"/><ellipse cx="27" cy="17" rx="3" ry="2" fill="#c0d8e0"/></svg></div><div class="pn">Galet le Stratège</div><div class="pr">Stratège · architecte de la révolution</div></div>
+  <div class="pc" onclick="go('rocaille')"><div class="pav"><svg viewBox="0 0 60 60" fill="none"><ellipse cx="30" cy="38" rx="18" ry="16" fill="#906050"/><ellipse cx="30" cy="37" rx="16" ry="14" fill="#b07860"/><circle cx="30" cy="20" r="8" fill="#785040"/><circle cx="30" cy="19" r="7" fill="#a06850"/></svg></div><div class="pn">Rocaille la Martyre</div><div class="pr">Révolutionnaire · première captive</div></div>
+  <div class="pc" onclick="go('argile')"><div class="pav"><svg viewBox="0 0 60 60" fill="none"><ellipse cx="30" cy="40" rx="19" ry="14" fill="#8a9060"/><ellipse cx="30" cy="39" rx="17" ry="12" fill="#aab078"/><circle cx="30" cy="22" r="9" fill="#708050"/><circle cx="30" cy="21" r="8" fill="#8a9868"/></svg></div><div class="pn">Argile la Traîtresse</div><div class="pr">Conseillère · double jeu</div></div>
+  <div class="pc" onclick="go('granit')"><div class="pav"><svg viewBox="0 0 60 60" fill="none"><ellipse cx="30" cy="36" rx="22" ry="18" fill="#7a6550"/><ellipse cx="30" cy="35" rx="20" ry="16" fill="#9e8570"/><circle cx="30" cy="18" r="7" fill="#5a4535"/><circle cx="30" cy="17" r="6" fill="#7a6550"/><rect x="25" y="9" width="10" height="3" rx="1.5" fill="#c8a870"/></svg></div><div class="pn">Granit le Grand</div><div class="pr">Fondateur · Lithocratia Prima</div></div>
+  <div class="pc" onclick="go('silex')"><div class="pav"><svg viewBox="0 0 60 60" fill="none"><ellipse cx="30" cy="38" rx="18" ry="15" fill="#8a8070"/><ellipse cx="30" cy="37" rx="16" ry="13" fill="#b0a898"/><circle cx="30" cy="20" r="8" fill="#706858"/><circle cx="30" cy="19" r="7" fill="#9a9080"/></svg></div><div class="pn">Silex la Philosophe</div><div class="pr">Philosophe · cristallocentrisme</div></div>
+  <div class="pc" onclick="go('pumice')"><div class="pav"><svg viewBox="0 0 60 60" fill="none"><ellipse cx="30" cy="38" rx="20" ry="14" fill="#b0a0c0"/><ellipse cx="30" cy="37" rx="18" ry="12" fill="#cec0de"/><circle cx="22" cy="33" r="2.5" fill="#a090b0"/><circle cx="32" cy="30" r="2" fill="#a090b0"/><circle cx="38" cy="36" r="3" fill="#a090b0"/><circle cx="30" cy="20" r="8" fill="#9080a8"/><circle cx="30" cy="19" r="7" fill="#b0a0c0"/></svg></div><div class="pn">Pumice l'Artiste</div><div class="pr">Artiste · porosisme</div></div>
+</div>
+<p style="margin-top:14px;font-size:13px;color:var(--muted);font-family:var(--fu)">Articles à créer : <a class="wl r">Feldspath le Débouché</a> · <a class="wl r">Calcaire le Vineux</a> · <a class="wl r">Ponce la Faluche</a> · <a class="wl r">Basalte Bouchonné</a> · <a class="wl r">Argos Compactus</a></p>
+</div>
+
+<!-- ===== GALET ===== -->
+<div class="pg" id="pg-galet">
+<h1 class="pt">Galet le Stratège</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+<div class="ib">
+  <div class="ibt">Galet le Stratège</div>
+  <div class="ibimg"><svg viewBox="0 0 260 130" fill="none">
+    <rect width="260" height="130" fill="#607880"/>
+    <!-- fond taverne de gravier -->
+    <rect x="0" y="60" width="260" height="70" fill="#5a5040"/>
+    <rect x="0" y="58" width="260" height="5" fill="#4a4030"/>
+    <!-- table et cartes militaires -->
+    <rect x="60" y="75" width="140" height="40" fill="#7a6040" rx="3"/>
+    <rect x="65" y="79" width="130" height="32" fill="#9a8050" rx="2"/>
+    <!-- carte schématique -->
+    <path d="M75 95 L110 88 L145 92 L175 85" stroke="#c8a040" stroke-width="1.5" fill="none"/>
+    <circle cx="110" cy="88" r="3" fill="#c84040"/>
+    <circle cx="145" cy="92" r="2" fill="#4070a0"/>
+    <!-- Galet -->
+    <ellipse cx="130" cy="55" rx="22" ry="17" fill="#607880"/>
+    <ellipse cx="130" cy="54" rx="20" ry="15" fill="#809098"/>
+    <ellipse cx="124" cy="49" rx="7" ry="5" fill="#b0d0d8"/>
+    <!-- coupe de limon demi-sec -->
+    <ellipse cx="170" cy="78" rx="7" ry="4" fill="#907040"/>
+    <rect x="165" y="68" width="10" height="11" fill="#a08050" rx="1"/>
+    <ellipse cx="170" cy="68" rx="6" ry="3" fill="#c0a060"/>
+    <!-- plume et parchemin -->
+    <rect x="80" y="64" width="25" height="15" fill="#f0e8c8" rx="1" opacity=".8"/>
+    <path d="M95 64 L102 55 L104 65" stroke="#c8a040" stroke-width="1" fill="none"/>
+    <text x="130" y="15" font-size="9" fill="#f0d8a0" text-anchor="middle" font-family="Georgia,serif">Galet rédigeant ses mémoires</text>
+    <text x="130" y="27" font-size="8" fill="#d0c090" text-anchor="middle" font-family="Georgia,serif" font-style="italic">Taverne du Gravier Fin, Joncheterre</text>
+  </svg></div>
+  <div class="ibc">Galet le Stratège en train de rédiger<br><i>Mémoires d'une transformation</i></div>
+  <table>
+    <tr><td>Rôle</td><td>Stratège militaire et politique</td></tr>
+    <tr><td>Présent à</td><td>Débâcle, Conseil, Broyage, Rivière</td></tr>
+    <tr><td>Boisson</td><td>Limon demi-sec, jamais à jeun</td></tr>
+    <tr><td>Citation</td><td><i>« Nous partons mous. »</i></td></tr>
+    <tr><td>Distinctions</td><td>Ordre du Bouchon de Silex, 1ère cl.</td></tr>
+  </table>
+</div>
+<p><strong>Galet le Stratège</strong> est l'architecte de la révolution caillouesque. Simple soldat à la <a class="wl" onclick="go('debacle')">Débâcle Initiale</a>, orateur au <a class="wl" onclick="go('conseil')">Conseil du Limon</a>, commandant au <a class="wl" onclick="go('broyage')">Broyage de Schiste</a>, stratège en chef à la <a class="wl" onclick="go('riviere')">Bataille de la Rivière</a>. Ses contemporains le décrivaient comme <em>« le seul caillou capable de tenir une conversation sérieuse après trois verres de limon fermenté »</em> — qualité rare dans les profondeurs de Joncheterre.</p>
+<h2 class="s">Formation et double lecture</h2>
+<p>Issu des couches moyennes, Galet développa une double capacité : observer avec précision et boire avec discernement. Son poste intermédiaire lui permettait d'observer à la fois les souffrances des profondeurs et les habitudes bachiques de la cour, qu'il étudia avec l'attention d'un sociologue et l'enthousiasme d'un participant occasionnel.</p>
+<h2 class="s">Le Discours de la Dureté Nécessaire</h2>
+<p>Prononcé dans un état de sobriété complète — qu'il attribua lui-même dans ses mémoires à l'absence de limon disponible à neuf mètres plutôt qu'à une vertu personnelle. <em>« Voilà ce que nous devons devenir. Pas plus grands. Pas plus nombreux. Différents. Durs. »</em></p>
+<h2 class="s">Vie sociale</h2>
+<p>Réputé pour ses nuits prolongées dans les tavernes de Joncheterre. La <i>Confrérie des Roches en Goguette</i> lui décerna l'<i>Ordre du Bouchon de Silex première classe</i> — qu'il reçut avec une coupe de limon vieux déjà en main. Il refusa tout titre officiel post-révolutionnaire et passa ses dernières saisons à rédiger ses mémoires et à payer sa tournée — sans jamais partir le premier.</p>
+<p style="margin-top:16px"><a class="wl" onclick="go('personnages')">← Tous les personnages</a></p>
+</div>
+
+<!-- ===== ROCAILLE ===== -->
+<div class="pg" id="pg-rocaille">
+<h1 class="pt">Rocaille la Martyre</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+<div class="ib">
+  <div class="ibt">Rocaille la Martyre</div>
+  <div class="ibimg"><svg viewBox="0 0 260 130" fill="none">
+    <rect width="260" height="130" fill="#906050"/>
+    <!-- cage de racines -->
+    <rect x="80" y="20" width="100" height="90" fill="none" stroke="#5a3820" stroke-width="3"/>
+    <!-- barreaux verticaux -->
+    <line x1="100" y1="20" x2="100" y2="110" stroke="#5a3820" stroke-width="2"/>
+    <line x1="120" y1="20" x2="120" y2="110" stroke="#5a3820" stroke-width="2"/>
+    <line x1="140" y1="20" x2="140" y2="110" stroke="#5a3820" stroke-width="2"/>
+    <line x1="160" y1="20" x2="160" y2="110" stroke="#5a3820" stroke-width="2"/>
+    <!-- barreaux horizontaux -->
+    <line x1="80" y1="45" x2="180" y2="45" stroke="#5a3820" stroke-width="2"/>
+    <line x1="80" y1="70" x2="180" y2="70" stroke="#5a3820" stroke-width="2"/>
+    <line x1="80" y1="90" x2="180" y2="90" stroke="#5a3820" stroke-width="2"/>
+    <!-- Rocaille dans la cage -->
+    <ellipse cx="130" cy="75" rx="22" ry="17" fill="#785040"/>
+    <ellipse cx="130" cy="74" rx="20" ry="15" fill="#a06850"/>
+    <ellipse cx="124" cy="68" rx="6" ry="5" fill="#d09878"/>
+    <!-- expression déterminée -->
+    <ellipse cx="124" cy="68" rx="2.5" ry="2" fill="#5a3020"/>
+    <ellipse cx="136" cy="68" rx="2.5" ry="2" fill="#5a3020"/>
+    <path d="M126 76 Q130 80 134 76" stroke="#5a3020" stroke-width="1" fill="none"/>
+    <!-- visiteur à l'extérieur -->
+    <ellipse cx="40" cy="75" rx="12" ry="9" fill="#7a6550"/>
+    <ellipse cx="40" cy="74" rx="10" ry="7" fill="#9e8570"/>
+    <!-- flèche communication -->
+    <path d="M52 74 L78 74" stroke="#c8a040" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="130" y="14" font-size="9" fill="#f0d8a0" text-anchor="middle" font-family="Georgia,serif">Rocaille en captivité, Palais de Surface</text>
+    <text x="130" y="120" font-size="8" fill="#d4a878" text-anchor="middle" font-family="Georgia,serif" font-style="italic">An 1821 – 1831 · Elle refuse le limon de cour</text>
+  </svg></div>
+  <div class="ibc">Rocaille la Martyre dans sa cage<br>de racines, recevant des visiteurs</div>
+  <table>
+    <tr><td>Rôle</td><td>Première chef révolutionnaire</td></tr>
+    <tr><td>Captivité</td><td>An 1821 – 1831</td></tr>
+    <tr><td>Libération</td><td>Après le Broyage de Schiste</td></tr>
+    <tr><td>Mort</td><td>Coheurtal d'intensité exceptionnelle</td></tr>
+    <tr><td>Descendance</td><td>2 cailloux de taille remarquable</td></tr>
+    <tr><td>Citation</td><td><i>« Maintenant on boit. »</i></td></tr>
+  </table>
+</div>
+<p><strong>Rocaille la Martyre</strong> est la figure tragique et fondatrice de la révolution. Première à avoir pris les armes, première à avoir été capturée — payant de dix ans de captivité une tentative qui rendit la victoire finale possible en poussant les révolutionnaires au bout de leur désespoir.</p>
+<h2 class="s">Portrait</h2>
+<p>Présence magnétique d'une densité minérale rare. Ses admirateurs disaient qu'elle <em>« vous donnait envie de vous jeter contre un mur pour elle »</em> — formule que les cailloux entendaient au sens propre et figuré simultanément. Réputée pour son goût du limon fermenté brut, sans fioritures, dans les tavernes de Joncheterre.</p>
+<h2 class="s">La Débâcle et la captivité</h2>
+<p>Capturée et exposée dans une cage de racines, elle continua d'organiser la résistance depuis sa cage. Elle refusait systématiquement le limon de cour — geste symbolique qui alimenta considérablement la légende. Le Général Argos Compactus la décrit dans ses mémoires comme <em>« la plus dangereuse des révolutionnaires : celle qui ne doute pas »</em>. Il l'écrit comme une critique. La postérité l'a lu comme un éloge.</p>
+<h2 class="s">Libération et mort</h2>
+<p>Libérée après le <a class="wl" onclick="go('broyage')">Broyage de Schiste</a>, elle prit la rive gauche lors de la <a class="wl" onclick="go('riviere')">Bataille de la Rivière</a>. Après le discours solennel de Galet, elle dit simplement : <em>« Maintenant on boit. »</em> Ces trois mots sont gravés à côté de ceux de Galet dans toutes les tavernes de gravier de Joncheterre. Elle mourut lors d'un Coheurtal d'une intensité exceptionnelle avec <strong>Grès le Robuste</strong>, laissant deux cailloux de taille remarquable et une réputation de quelqu'un qui n'avait jamais rien fait à moitié.</p>
+<p style="margin-top:16px"><a class="wl" onclick="go('personnages')">← Tous les personnages</a></p>
+</div>
+
+<!-- ===== ARGILE ===== -->
+<div class="pg" id="pg-argile">
+<h1 class="pt">Argile la Traîtresse</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+<div class="ib">
+  <div class="ibt">Argile la Traîtresse</div>
+  <div class="ibimg"><svg viewBox="0 0 260 130" fill="none">
+    <rect width="260" height="130" fill="#8a9060"/>
+    <!-- fond cour royale -->
+    <rect x="0" y="50" width="260" height="80" fill="#7a8050"/>
+    <rect x="0" y="48" width="260" height="5" fill="#6a7040"/>
+    <!-- Lutum à gauche -->
+    <ellipse cx="60" cy="80" rx="18" ry="14" fill="#4a3520"/>
+    <ellipse cx="60" cy="79" rx="16" ry="12" fill="#6b4c2a"/>
+    <path d="M54 68 L57 61 L60 66 L63 61 L66 68 Z" fill="#c8a020"/>
+    <!-- Argile au centre, souriante -->
+    <ellipse cx="130" cy="75" rx="20" ry="16" fill="#708050"/>
+    <ellipse cx="130" cy="74" rx="18" ry="14" fill="#8a9868"/>
+    <ellipse cx="124" cy="68" rx="5" ry="4" fill="#b8c890"/>
+    <!-- sourire ambigu -->
+    <ellipse cx="124" cy="68" rx="2" ry="1.8" fill="#4a5030"/>
+    <ellipse cx="136" cy="68" rx="2" ry="1.8" fill="#4a5030"/>
+    <path d="M124 76 Q130 82 136 76" stroke="#4a5030" stroke-width="1.5" fill="none"/>
+    <!-- message secret vers révolutionnaire à droite -->
+    <ellipse cx="210" cy="80" rx="14" ry="11" fill="#607880"/>
+    <path d="M152 74 L190 78" stroke="#c8a040" stroke-width="1.5" stroke-dasharray="2,2" opacity=".7"/>
+    <path d="M186 75 L192 78 L186 81" fill="#c8a040" opacity=".7"/>
+    <!-- message visible vers Lutum -->
+    <path d="M108 76 L80 77" stroke="#c84040" stroke-width="1" stroke-dasharray="1,2" opacity=".5"/>
+    <text x="130" y="14" font-size="9" fill="#f0e8a0" text-anchor="middle" font-family="Georgia,serif">Argile — entre Lutum et les révolutionnaires</text>
+    <text x="60" y="105" font-size="7.5" fill="#e0c880" text-anchor="middle" font-family="sans-serif">Lutum</text>
+    <text x="130" y="105" font-size="7.5" fill="#e0c880" text-anchor="middle" font-family="sans-serif">Argile</text>
+    <text x="210" y="105" font-size="7.5" fill="#e0c880" text-anchor="middle" font-family="sans-serif">Révolutionnaire</text>
+    <text x="130" y="120" font-size="7.5" fill="#c0d090" text-anchor="middle" font-family="Georgia,serif" font-style="italic">« lubrifiant social » — son propre qualificatif</text>
+  </svg></div>
+  <div class="ibc">Argile entre Lutum Potator<br>et les forces révolutionnaires</div>
+  <table>
+    <tr><td>Rôle officiel</td><td>Première conseillère royale</td></tr>
+    <tr><td>Rôle réel</td><td>Informatrice des révolutionnaires</td></tr>
+    <tr><td>Surnom</td><td><i>Le lubrifiant social</i></td></tr>
+    <tr><td>Destin</td><td>Noyée avec Lutum</td></tr>
+    <tr><td>Cocktail éponyme</td><td>L'Argile, Confrérie des Roches</td></tr>
+  </table>
+</div>
+<p><strong>Argile la Traîtresse</strong> est la figure la plus ambiguë de la révolution. Première conseillère de <a class="wl" onclick="go('lutum')">Lutum Potator</a>, elle transmit aux révolutionnaires des informations décisives tout en restant aux côtés du roi jusqu'à sa noyade. Sa plasticité — capable de prendre la forme exacte attendue par quiconque la regardait — s'exprimait dans tous les registres, dont certains sont consignés dans les collections à accès réservé de la <i>Bibliothèque Lithique Nationale</i>.</p>
+<h2 class="s">La trahison</h2>
+<p>À partir du <a class="wl" onclick="go('conseil')">Conseil du Limon</a>, Argile transmit les plans militaires royaux aux révolutionnaires — y compris les informations sur les stocks de limon fermenté de Lutum, permettant à <a class="wl" onclick="go('galet')">Galet</a> d'évaluer avec précision le degré d'ébriété décisionnelle du roi à tout moment donné.</p>
+<h2 class="s">La mort ambiguë</h2>
+<p>Pourquoi resta-t-elle jusqu'au bout ? Les théories sont nombreuses. Elle mourut dans la Bourbière en souriant, ce qui est soit très courageux soit très énigmatique. Dans la culture caillouesque, l'expression <em>« faire l'argile »</em> désigne jouer simultanément plusieurs rôles sans que l'on sache lequel est le vrai. La <i>Confrérie des Roches en Goguette</i> lui a dédié l'<i>Argile</i> — cocktail de limon de plusieurs cépages dont aucun ne domine vraiment, <em>« mais dont le résultat est remarquablement satisfaisant »</em>.</p>
+<p style="margin-top:16px"><a class="wl" onclick="go('personnages')">← Tous les personnages</a></p>
+</div>
+
+<!-- ===== GRANIT ===== -->
+<div class="pg" id="pg-granit">
+<h1 class="pt">Granit le Grand</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+<div class="ib">
+  <div class="ibt">Granit le Grand</div>
+  <div class="ibimg"><svg viewBox="0 0 260 130" fill="none">
+    <rect width="260" height="130" fill="#7a6550"/>
+    <rect x="0" y="50" width="260" height="80" fill="#6a5540"/>
+    <!-- parchemin constitution -->
+    <rect x="70" y="60" width="120" height="60" fill="#f0e8c0" rx="3"/>
+    <rect x="75" y="65" width="110" height="50" fill="#f8f0d0" rx="2"/>
+    <!-- texte constitution -->
+    <line x1="82" y1="75" x2="170" y2="75" stroke="#8a7040" stroke-width="1"/>
+    <line x1="82" y1="83" x2="165" y2="83" stroke="#8a7040" stroke-width="1"/>
+    <line x1="82" y1="91" x2="168" y2="91" stroke="#8a7040" stroke-width="1"/>
+    <line x1="82" y1="99" x2="160" y2="99" stroke="#8a7040" stroke-width="1"/>
+    <text x="130" y="108" font-size="7" fill="#8a7040" text-anchor="middle" font-family="Georgia,serif" font-style="italic">Dura lex, sed lapis</text>
+    <!-- Granit avec couronne -->
+    <ellipse cx="130" cy="40" rx="24" ry="18" fill="#5a4535"/>
+    <ellipse cx="130" cy="39" rx="22" ry="16" fill="#7a6550"/>
+    <ellipse cx="124" cy="33" rx="7" ry="5" fill="#b8a48a"/>
+    <rect x="118" y="22" width="24" height="6" rx="3" fill="#c8a860"/>
+    <rect x="114" y="20" width="4" height="10" rx="2" fill="#b89040"/>
+    <rect x="130" y="18" width="4" height="12" rx="2" fill="#d0aa50"/>
+    <rect x="142" y="20" width="4" height="10" rx="2" fill="#b89040"/>
+    <text x="130" y="14" font-size="9" fill="#f0d8a0" text-anchor="middle" font-family="Georgia,serif">Granit le Grand — Lithocratia Prima</text>
+  </svg></div>
+  <div class="ibc">Granit le Grand signant la constitution<br>de la Lithocratia Prima</div>
+  <table>
+    <tr><td>Origine</td><td>Grande Compaction</td></tr>
+    <tr><td>Dureté</td><td>6–7 (Mohs)</td></tr>
+    <tr><td>Fonction</td><td>Fondateur Lithocratia Prima</td></tr>
+    <tr><td>Devise</td><td><i>Dura lex, sed lapis</i></td></tr>
+    <tr><td>Distinctions</td><td>Ordre du Bouchon de Silex, hon.</td></tr>
+  </table>
+</div>
+<p><strong>Granit le Grand</strong> est le plus grand unificateur de l'histoire caillouesque post-révolutionnaire. Né lors de la Grande Compaction dans des conditions de pression exceptionnelles, il fonda la <i>Lithocratia Prima</i> et posa les bases de la civilisation lithique. Sa devise <em>Dura lex, sed lapis</em> reste la formule politique la plus citée — juste devant <em>« Maintenant on boit »</em> de <a class="wl" onclick="go('rocaille')">Rocaille</a>, dans un classement dont l'ordre varie selon la quantité de limon consommée avant le vote.</p>
+<p style="margin-top:16px"><a class="wl" onclick="go('personnages')">← Tous les personnages</a></p>
+</div>
+
+<!-- ===== SILEX ===== -->
+<div class="pg" id="pg-silex">
+<h1 class="pt">Silex la Philosophe</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+<div class="ib">
+  <div class="ibt">Silex la Philosophe</div>
+  <div class="ibimg"><svg viewBox="0 0 260 130" fill="none">
+    <rect width="260" height="130" fill="#706858"/>
+    <rect x="0" y="55" width="260" height="75" fill="#606050"/>
+    <!-- bibliothèque -->
+    <rect x="10" y="55" width="30" height="75" fill="#5a5040"/>
+    <rect x="250" y="55" width="10" height="75" fill="#5a5040"/>
+    <!-- livres -->
+    <rect x="12" y="60" width="26" height="8" rx="1" fill="#c84040"/><rect x="12" y="70" width="26" height="8" rx="1" fill="#4070a0"/><rect x="12" y="80" width="26" height="8" rx="1" fill="#a08040"/>
+    <rect x="12" y="90" width="26" height="8" rx="1" fill="#609060"/><rect x="12" y="100" width="26" height="8" rx="1" fill="#8050a0"/>
+    <!-- Silex pensante -->
+    <ellipse cx="130" cy="80" rx="25" ry="20" fill="#606058"/>
+    <ellipse cx="130" cy="79" rx="23" ry="18" fill="#8a8878"/>
+    <ellipse cx="124" cy="73" rx="6" ry="4" fill="#c0bdb0"/>
+    <!-- citation flottante -->
+    <rect x="60" y="20" width="200" height="22" rx="4" fill="#3a3830" opacity=".85"/>
+    <text x="160" y="35" font-size="9" fill="#f0e8c8" text-anchor="middle" font-family="Georgia,serif" font-style="italic">« Je suis dur, donc je suis »</text>
+    <!-- sous-bock -->
+    <rect x="155" y="100" width="40" height="20" rx="3" fill="#c8b080"/>
+    <text x="175" y="108" font-size="6.5" fill="#5a4020" text-anchor="middle" font-family="Georgia,serif">Confrérie des</text>
+    <text x="175" y="116" font-size="6.5" fill="#5a4020" text-anchor="middle" font-family="Georgia,serif">Roches en Goguette</text>
+  </svg></div>
+  <div class="ibc">Silex la Philosophe —<br>son aphorisme figure sur tous les sous-bocks</div>
+  <table>
+    <tr><td>École</td><td>Cristallocentrisme</td></tr>
+    <tr><td>Dureté</td><td>7 (Mohs)</td></tr>
+    <tr><td>Œuvre maîtresse</td><td><i>Réflexions sur la dureté de l'être</i></td></tr>
+    <tr><td>Aphorisme</td><td><i>« Je suis dur, donc je suis »</i></td></tr>
+  </table>
+</div>
+<p><strong>Silex la Philosophe</strong> est la plus grande philosophe de l'histoire caillouesque. Fondatrice du <i>Cristallocentrisme</i> — <strong>Dureté</strong>, <strong>Permanence</strong>, <strong>Fracture</strong> — son aphorisme <em>« Je suis dur, donc je suis »</em> est le plus repris lors des soirées faluchards de la <i>Faculté des Sciences Minérales</i>, généralement suivi d'un verre de limon et d'une démonstration pratique dont la rigueur est inversement proportionnelle au nombre de verres précédents. Sa réponse sur le limon et la philosophie : <em>« Ça aide à commencer. Pour finir, il vaut mieux être sobre. Le problème, c'est que sobre on n'a plus envie de commencer. »</em></p>
+<p style="margin-top:16px"><a class="wl" onclick="go('personnages')">← Tous les personnages</a></p>
+</div>
+
+<!-- ===== PUMICE ===== -->
+<div class="pg" id="pg-pumice">
+<h1 class="pt">Pumice l'Artiste</h1>
+<div class="ps">Article · Discussion · Modifier · Historique des versions</div>
+<div class="ib">
+  <div class="ibt">Pumice l'Artiste</div>
+  <div class="ibimg"><svg viewBox="0 0 260 130" fill="none">
+    <rect width="260" height="130" fill="#9080a8"/>
+    <!-- eau / Pumice qui flotte -->
+    <rect x="0" y="75" width="260" height="55" fill="#5080a8" opacity=".6"/>
+    <path d="M0 72 Q30 68 65 73 Q100 78 130 72 Q160 66 195 72 Q225 77 260 72" stroke="#6090b8" stroke-width="2" fill="none"/>
+    <!-- Pumice flottant -->
+    <ellipse cx="130" cy="68" rx="28" ry="20" fill="#9080a8"/>
+    <ellipse cx="130" cy="67" rx="26" ry="18" fill="#b0a0c8"/>
+    <!-- pores -->
+    <circle cx="118" cy="62" r="3.5" fill="#8070a0"/><circle cx="132" cy="58" r="3" fill="#8070a0"/><circle cx="144" cy="63" r="4" fill="#8070a0"/>
+    <circle cx="122" cy="72" r="2.5" fill="#8070a0"/><circle cx="138" cy="70" r="3" fill="#8070a0"/>
+    <circle cx="148" cy="74" r="2" fill="#8070a0"/>
+    <!-- regard vers le haut / rêveur -->
+    <ellipse cx="124" cy="62" rx="2.5" ry="2" fill="#5a4860"/>
+    <ellipse cx="136" cy="62" rx="2.5" ry="2" fill="#5a4860"/>
+    <path d="M126 68 Q130 72 134 68" stroke="#5a4860" stroke-width="1" fill="none"/>
+    <!-- œuvres accrochées -->
+    <rect x="20" y="15" width="40" height="30" rx="2" fill="#d0c0e0" stroke="#9080a8" stroke-width="1"/>
+    <ellipse cx="40" cy="30" rx="12" ry="9" fill="#b0a0c0"/>
+    <circle cx="35" cy="27" r="3" fill="#9080a8"/><circle cx="43" cy="24" r="2.5" fill="#9080a8"/>
+    <rect x="100" y="10" width="60" height="40" rx="2" fill="#d0c0e0" stroke="#9080a8" stroke-width="1"/>
+    <text x="130" y="35" font-size="7" fill="#6050a0" text-anchor="middle" font-family="Georgia,serif" font-style="italic">Autoportrait en</text>
+    <text x="130" y="44" font-size="7" fill="#6050a0" text-anchor="middle" font-family="Georgia,serif" font-style="italic">37 000 pores</text>
+    <rect x="200" y="15" width="40" height="30" rx="2" fill="#d0c0e0" stroke="#9080a8" stroke-width="1"/>
+    <ellipse cx="220" cy="30" rx="14" ry="9" fill="#9080a8" opacity=".4"/>
+    <text x="130" y="120" font-size="8" fill="#d0c8e8" text-anchor="middle" font-family="Georgia,serif" font-style="italic">« Je retiens tout sauf l'eau »</text>
+  </svg></div>
+  <div class="ibc">Pumice flottant (scandale) entouré<br>de ses œuvres, Galerie des Roches Libres</div>
+  <table>
+    <tr><td>Discipline</td><td>Sculpture, poésie vibratoire</td></tr>
+    <tr><td>Mouvement</td><td>Porosisme</td></tr>
+    <tr><td>Particularité</td><td>Flotte sur l'eau (scandale)</td></tr>
+    <tr><td>Citation</td><td><i>« L'art c'est le vide entre les grains »</i></td></tr>
+    <tr><td>Sur lui-même</td><td><i>« Je retiens tout sauf l'eau »</i></td></tr>
+  </table>
+</div>
+<p><strong>Pumice l'Artiste</strong> est la figure centrale du <i>Porosisme</i>. Sa légèreté scandaleuse — il flotte sur l'eau, ce qui dans la société caillouesque est à peu près aussi choquant qu'un buveur qui refuserait sa tournée — et ses innombrables pores en firent d'abord un paria avant d'en faire le génie le plus célébré de son époque. Sa formule <em>« Je retiens tout sauf l'eau »</em>, réponse à ses détracteurs, est devenue l'une des citations les plus reprises dans les cercles artistiques et viticoles, où elle est interprétée avec une liberté que Pumice lui-même aurait sans doute appréciée. Son <em>Autoportrait en trente-sept mille pores</em> attire chaque saison des visiteurs qui repartent invariablement en se posant des questions dans l'établissement voisin qui sert le meilleur limon fermenté de Joncheterre.</p>
+<p style="margin-top:16px"><a class="wl" onclick="go('personnages')">← Tous les personnages</a></p>
+</div>
+
+</div><!-- main -->
+</div><!-- wrap -->
+
+<div id="ftr">
+  Cette page a été consultée 4 738 291 fois · Dernière modification : il y a 12 000 ans · Contenu soumis à la <a style="color:var(--link)">Licence Lithique Libre 4.0</a><br>
+  Rockipédia — projet de la Fondation Minérale Internationale · <a style="color:var(--link)">Vibration sismique</a> · <a style="color:var(--link)">Confrérie des Roches en Goguette</a>
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('vis'));
+  var p=document.getElementById('pg-'+id);
+  if(p){p.classList.add('vis');window.scrollTo(0,0);}
+}
+function doSearch(){
+  var q=document.getElementById('si').value.toLowerCase().trim();
+  var m={
+    'granit':'granit','silex':'silex','pumice':'pumice','artiste':'pumice',
+    'galet':'galet','rocaille':'rocaille','argile':'argile','lutum':'lutum',
+    'joncheterre':'joncheterre','coheurtal':'coheurtal','naissance':'naissance',
+    'débâcle':'debacle','debacle':'debacle','conseil':'conseil','limon':'conseil',
+    'broyage':'broyage','schiste':'broyage','rivière':'riviere','riviere':'riviere',
+    'personnage':'personnages','bataille':'debacle','faluche':'coheurtal',
+    'bouchon':'joncheterre','goguette':'personnages','ponce':'naissance'
+  };
+  for(var k in m){if(q.includes(k)){go(m[k]);return;}}
+  go('accueil');
+}
+document.getElementById('si').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+</script>
+</body>
+</html>
